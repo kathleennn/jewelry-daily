@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="每日珠宝行业简报：金价、钻石与彩宝行情、流行趋势、社媒热点、商家与独立设计师动态。">
+<meta property="og:title" content="珠宝日报">
+<meta property="og:description" content="每日珠宝行业简报 · 价格 / 趋势 / 社媒 / 商家 / 独立设计师">
+<meta property="og:type" content="article">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="珠宝日报">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%92%8E</text></svg>">
+</head>
+<body>
+<title>珠宝日报</title>
+
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --surface: #FFFFFF;
+    --ink: #14181F;
+    --muted: #5F6B7A;
+    --faint: #8A96A5;
+    --hairline: #E3E6EB;
+    --accent: #0B8C86;
+    --accent-soft: #E2F1F0;
+
+    --c-gold: #B4841C;
+    --c-diamond: #4A6FA5;
+    --c-lab: #6E5A9E;
+    --c-stone: #A63D5B;
+
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0E1216;
+      --surface: #151A20;
+      --ink: #E8ECF1;
+      --muted: #93A0B0;
+      --faint: #6D7A8A;
+      --hairline: #242B34;
+      --accent: #3FD0C4;
+      --accent-soft: #133039;
+
+      --c-gold: #E0AE4A;
+      --c-diamond: #7FA6DC;
+      --c-lab: #A794D6;
+      --c-stone: #E0788F;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground: #0E1216;
+    --surface: #151A20;
+    --ink: #E8ECF1;
+    --muted: #93A0B0;
+    --faint: #6D7A8A;
+    --hairline: #242B34;
+    --accent: #3FD0C4;
+    --accent-soft: #133039;
+    --c-gold: #E0AE4A;
+    --c-diamond: #7FA6DC;
+    --c-lab: #A794D6;
+    --c-stone: #E0788F;
+  }
+
+  :root[data-theme="light"] {
+    --ground: #F6F7F9;
+    --surface: #FFFFFF;
+    --ink: #14181F;
+    --muted: #5F6B7A;
+    --faint: #8A96A5;
+    --hairline: #E3E6EB;
+    --accent: #0B8C86;
+    --accent-soft: #E2F1F0;
+    --c-gold: #B4841C;
+    --c-diamond: #4A6FA5;
+    --c-lab: #6E5A9E;
+    --c-stone: #A63D5B;
+  }
+
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.68;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 20px 72px;
+  }
+
+  /* ---------- masthead ---------- */
+
+  .masthead {
+    padding: 40px 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .kicker {
+    font-size: 12px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    font-family: var(--mono);
+  }
+
+  .masthead h1 {
+    font-size: 34px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    text-wrap: balance;
+  }
+
+  .dateline {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--faint);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lede {
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+    padding: 18px 0;
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+
+  .lede strong { color: var(--accent); font-weight: 600; }
+
+  .lede-label {
+    display: block;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: 8px;
+  }
+
+  /* ---------- section nav ---------- */
+
+  nav.jump {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--ground);
+    border-bottom: 1px solid var(--hairline);
+    margin: 0 -20px 8px;
+    padding: 10px 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  nav.jump::-webkit-scrollbar { display: none; }
+
+  nav.jump ul {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+    width: max-content;
+  }
+
+  nav.jump a {
+    display: block;
+    white-space: nowrap;
+    font-size: 13px;
+    padding: 5px 12px;
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  nav.jump a:hover,
+  nav.jump a:focus-visible { color: var(--accent); border-color: var(--accent); }
+
+  /* ---------- sections ---------- */
+
+  section { padding-top: 40px; scroll-margin-top: 64px; }
+
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .sec-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--faint);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sec-head h2 {
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -.005em;
+  }
+
+  .block { margin-bottom: 28px; }
+
+  .block-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex: none;
+    background: var(--tone, var(--accent));
+  }
+
+  .block-head h3 {
+    font-size: 15px;
+    font-weight: 650;
+    color: var(--tone, var(--ink));
+  }
+
+  .block-head .tag {
+    margin-left: auto;
+    font-size: 11px;
+    font-family: var(--mono);
+    color: var(--faint);
+    letter-spacing: .05em;
+  }
+
+  /* ---------- price rows with leaders ---------- */
+
+  .quotes { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+
+  .quotes li {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 14.5px;
+  }
+
+  .q-label { color: var(--muted); flex: none; max-width: 62%; }
+
+  .q-lead {
+    flex: 1 1 auto;
+    border-bottom: 1px dotted var(--hairline);
+    transform: translateY(-4px);
+    min-width: 12px;
+  }
+
+  .q-val {
+    flex: none;
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--tone, var(--ink));
+    font-size: 14px;
+  }
+
+  .up { color: #1B7F4B; }
+  .down { color: #B4442F; }
+
+  @media (prefers-color-scheme: dark) {
+    .up { color: #4FC98A; }
+    .down { color: #F08A72; }
+  }
+
+  :root[data-theme="dark"] .up { color: #4FC98A; }
+  :root[data-theme="dark"] .down { color: #F08A72; }
+  :root[data-theme="light"] .up { color: #1B7F4B; }
+  :root[data-theme="light"] .down { color: #B4442F; }
+
+  /* ---------- bullets ---------- */
+
+  ul.notes { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+
+  ul.notes > li {
+    position: relative;
+    padding-left: 16px;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  ul.notes > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .68em;
+    width: 5px;
+    height: 1px;
+    background: var(--faint);
+  }
+
+  ul.notes b { font-weight: 650; }
+
+  /* ---------- source links ---------- */
+
+  a.src {
+    display: inline-block;
+    font-size: 11.5px;
+    font-family: var(--mono);
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px solid var(--hairline);
+    padding: 0 1px;
+    margin-left: 2px;
+    white-space: nowrap;
+  }
+
+  a.src::before { content: "↗ "; color: var(--faint); }
+
+  a.src:hover,
+  a.src:focus-visible { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ---------- designer entries ---------- */
+
+  .designers { display: flex; flex-direction: column; gap: 16px; }
+
+  .designer {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .designer:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .d-name { font-size: 15.5px; font-weight: 650; }
+
+  .d-name span { font-weight: 400; color: var(--faint); font-size: 13px; }
+
+  .d-desc { font-size: 14.5px; color: var(--muted); line-height: 1.6; }
+
+  .d-news { font-size: 14.5px; }
+
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-family: var(--mono);
+    letter-spacing: .04em;
+    padding: 1px 7px;
+    border-radius: 4px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    vertical-align: 2px;
+    margin-left: 6px;
+  }
+
+  /* ---------- callout ---------- */
+
+  .callout {
+    margin-top: 24px;
+    padding: 16px 18px;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .callout b { color: var(--ink); font-weight: 650; }
+
+  /* ---------- colophon ---------- */
+
+  .colophon {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--hairline);
+    font-size: 12.5px;
+    color: var(--faint);
+    font-family: var(--mono);
+    line-height: 1.8;
+  }
+
+  @media (max-width: 420px) {
+    .masthead h1 { font-size: 28px; }
+    .wrap { padding: 0 16px 64px; }
+    nav.jump { margin: 0 -16px 8px; padding: 10px 16px; }
+    .q-label { max-width: 56%; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="kicker">Daily Jewelry Brief</div>
+    <h1>珠宝日报</h1>
+    <div class="dateline">2026-08-13 · 周四 · 08:00 更新</div>
+    <div class="lede">
+      <span class="lede-label">今日一句话</span>
+      金价高位 → <strong>银饰和轻克重黄金</strong>是流量最大的内容池；彩宝要押"无烧 + 产地证书"的稀缺叙事，普货讲不动了；钻石刚出现 <strong>17 个月来第一个止跌信号</strong>，"钻石是不是要涨了"这个选题现在做正当时。
+    </div>
+  </header>
+
+  <nav class="jump">
+    <ul>
+      <li><a href="#s1">价格行情</a></li>
+      <li><a href="#s2">流行趋势</a></li>
+      <li><a href="#s3">社媒热点</a></li>
+      <li><a href="#s4">商家动态</a></li>
+      <li><a href="#s5">独立设计师</a></li>
+    </ul>
+  </nav>
+
+  <section id="s1">
+    <div class="sec-head"><span class="sec-num">01</span><h2>价格行情</h2></div>
+
+    <div class="block" style="--tone: var(--c-gold);">
+      <div class="block-head">
+        <span class="dot"></span><h3>黄金</h3><span class="tag">加速上行</span>
+      </div>
+      <ul class="quotes">
+        <li><span class="q-label">伦敦现货 · 8/7 收盘</span><span class="q-lead"></span><span class="q-val">$4,341.91/oz</span></li>
+        <li><span class="q-label">8 月上旬高点</span><span class="q-lead"></span><span class="q-val up">$4,400+</span></li>
+        <li><span class="q-label">周大福金饰 · 8/8</span><span class="q-lead"></span><span class="q-val">¥1,308/g</span></li>
+        <li><span class="q-label">周生生金饰 · 8/8</span><span class="q-lead"></span><span class="q-val">¥1,315/g</span></li>
+        <li><span class="q-label">金条区间 · 8/6</span><span class="q-lead"></span><span class="q-val">¥1,055–1,096/g</span></li>
+      </ul>
+      <ul class="notes" style="margin-top:14px">
+        <li>年内单周最大涨幅超 <b>7%</b>，8/6 盘中再破 $4,200、单日涨超 0.6%<a class="src" href="https://finance.sina.com.cn/stock/relnews/hk/2026-08-10/doc-inimvsvm4858628.shtml">新浪财经</a><a class="src" href="https://k.sina.com.cn/article_7857201856_1d45362c001908ihac.html">新浪新闻</a></li>
+        <li>金条最低菜百 ¥1,055、最高老凤祥 ¥1,096；多品牌金饰克价出现<b>单日跳涨超 55 元</b><a class="src" href="https://news.qq.com/rain/a/20260806A02HP600">腾讯新闻</a><a class="src" href="https://www.163.com/dy/article/L3LDI53U0550WHYR.html">网易</a></li>
+      </ul>
+    </div>
+
+    <div class="block" style="--tone: var(--c-diamond);">
+      <div class="block-head">
+        <span class="dot"></span><h3>天然钻石</h3><span class="tag">17 个月来首次止跌</span>
+      </div>
+      <ul class="quotes">
+        <li><span class="q-label">RAPI 0.30ct · 7 月</span><span class="q-lead"></span><span class="q-val up">+1.6%</span></li>
+        <li><span class="q-label">RAPI 0.50ct · 7 月</span><span class="q-lead"></span><span class="q-val up">+1.8%</span></li>
+        <li><span class="q-label">RAPI 1ct · 7 月</span><span class="q-lead"></span><span class="q-val">持平</span></li>
+        <li><span class="q-label">RAPI 3ct · 7 月</span><span class="q-lead"></span><span class="q-val up">+0.2%</span></li>
+        <li><span class="q-label">中国天然钻市场规模</span><span class="q-lead"></span><span class="q-val">¥480 亿</span></li>
+      </ul>
+      <ul class="notes" style="margin-top:14px">
+        <li>四大规格全部持平或上涨，<b>是 2025 年 3 月以来第一次</b>；1ct 结束连续 13 个月下跌<a class="src" href="https://rapaport.com/news/diamond-prices-see-best-month-since-before-tariffs/">Rapaport</a></li>
+        <li>印度因 IIJS 展会 + 排灯节备货情绪回暖，美国夏季零售保持稳定<a class="src" href="https://rapaport.com/trade/newsletters/the-diamond-pulse-august-2026/">Diamond Pulse</a></li>
+        <li>国内市场规模回升至 480 亿元，但价格指数全年仍呈下行<a class="src" href="https://k.sina.cn/article_7857141524_1d452771401903kb3k.html?from=finance">新浪财经</a></li>
+      </ul>
+    </div>
+
+    <div class="block" style="--tone: var(--c-lab);">
+      <div class="block-head">
+        <span class="dot"></span><h3>培育钻</h3><span class="tag">跌势趋缓</span>
+      </div>
+      <ul class="quotes">
+        <li><span class="q-label">1ct 圆钻均价</span><span class="q-lead"></span><span class="q-val">$725</span></li>
+        <li><span class="q-label">2ct 圆钻均价</span><span class="q-lead"></span><span class="q-val">$1,700</span></li>
+        <li><span class="q-label">每克拉均价同比</span><span class="q-lead"></span><span class="q-val down">−2.59%</span></li>
+        <li><span class="q-label">美国订婚钻戒 · 销量占比</span><span class="q-lead"></span><span class="q-val">61%</span></li>
+        <li><span class="q-label">美国订婚钻戒 · 金额占比</span><span class="q-lead"></span><span class="q-val">21%</span></li>
+      </ul>
+      <ul class="notes" style="margin-top:14px">
+        <li>2025 年批发端部分品类曾跌约 <b>26%</b>，2026 年进入相对稳定期<a class="src" href="https://www.dracodiamond.com/blogs/news/lab-diamond-price-trend-report-2020-2026">Draco</a></li>
+        <li>销量 61% vs 金额 21% —— <b>价差压缩极其明显</b>，这是最好用的一组对比数字<a class="src" href="https://www.dracodiamond.com/blogs/news/lab-grown-diamond-statistics-2026">Draco</a></li>
+      </ul>
+    </div>
+
+    <div class="block" style="--tone: var(--c-stone);">
+      <div class="block-head">
+        <span class="dot"></span><h3>彩色宝石</h3><span class="tag">精品坚挺 · 普货回落</span>
+      </div>
+      <ul class="quotes">
+        <li><span class="q-label">祖母绿商业级 · 2024.09</span><span class="q-lead"></span><span class="q-val">$4.47/ct</span></li>
+        <li><span class="q-label">祖母绿商业级 · 2025.05</span><span class="q-lead"></span><span class="q-val">$6.87/ct</span></li>
+        <li><span class="q-label">祖母绿商业级 · 2025.12</span><span class="q-lead"></span><span class="q-val up">$7.46/ct</span></li>
+        <li><span class="q-label">顶级红宝石</span><span class="q-lead"></span><span class="q-val">$1万–100万+/ct</span></li>
+        <li><span class="q-label">中国彩宝市场规模</span><span class="q-lead"></span><span class="q-val down">¥252 亿</span></li>
+      </ul>
+      <ul class="notes" style="margin-top:14px">
+        <li>莫桑比克"鸽血红"主导拍场，<b>2ct 以上无烧涨幅明显快于小颗</b><a class="src" href="https://thesapphirebank.com/en/learn/ruby-price-per-carat">Sapphire Bank</a><a class="src" href="https://jewelry-appraisal-denver.com/ruby-price-trends-2026-market-overview/">Denver Gem Lab</a></li>
+        <li>帕帕拉恰、各产地无烧蓝宝热度上升；克什米尔 / 缅甸 / 斯里兰卡产地证书持续创纪录<a class="src" href="https://reuvenveksler.com/education/top-trending-gemstones-in-2026/">Reuven Veksler</a></li>
+        <li>国内规模萎缩至 252 亿——<b>稀缺品坚挺、普货持续回落</b>，两极分化<a class="src" href="https://k.sina.cn/article_7857141524_1d452771401903kb3k.html?from=finance">新浪财经</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="s2">
+    <div class="sec-head"><span class="sec-num">02</span><h2>流行趋势 · 2026 秋</h2></div>
+    <ul class="notes">
+      <li><b>大 &gt; 小</b>：Chanel、Chloé 等秀场普遍出现粗重颈链，细链叠戴时代结束<a class="src" href="https://www.whowhatwear.com/fashion/jewelry-trends-fall-2026">Who What Wear</a></li>
+      <li><b>Choker 强势回归</b>，90 年代风 + 社媒推动<a class="src" href="https://www.whowhatwear.com/fashion/fall-winter-jewelry-trends-2026">Who What Wear</a></li>
+      <li><b>宝石串珠项链</b>继续爆发，是当下项链叠戴的核心单品<a class="src" href="https://gemandjewel.substack.com/p/5-top-jewelry-trends-for-fall-2026">Gem + Jewel</a></li>
+      <li><b>流苏 / 动态感</b>：珍珠、彩宝、贵金属流苏，强调"会动"的设计<a class="src" href="https://shopping.yahoo.com/style/accessories/articles/5-biggest-jewelry-trends-set-152624571.html">Yahoo Style</a></li>
+      <li><b>海洋 &amp; 自然主题</b>：巴黎高定周上鸟形耳环、海洋生物造型明显增多<a class="src" href="https://www.wmagazine.com/fashion/jewelry-trends-haute-couture-fall-2026-photos">W Magazine</a></li>
+      <li><b>银饰回潮 + 混金属</b>：金价高波动下"银色"成为 2026 年的高级中性色<a class="src" href="https://www.luxurywatcher.com/zh-Hans/article/35500">LuxuryWatcher</a></li>
+      <li><b>彩宝跨色系叠戴</b>是今年的高阶玩法，单色系已过时<a class="src" href="https://www.luxurywatcher.com/zh-Hans/article/35500">LuxuryWatcher</a></li>
+    </ul>
+  </section>
+
+  <section id="s3">
+    <div class="sec-head"><span class="sec-num">03</span><h2>社媒热点</h2></div>
+
+    <div class="block">
+      <div class="block-head"><span class="dot"></span><h3>小红书</h3></div>
+      <ul class="notes">
+        <li><b>轻克重黄金</b>（足金吊坠、转运珠、DIY 叠戴）是持续爆款方向<a class="src" href="https://www.chowtaifook.com/zh-hk/house-of-ctf/blog/xiaohongshu-trending-lightweight-gold-jewellery">周大福</a></li>
+        <li>银饰"<b>灵性消费</b>"需求爆发；配饰从穿搭"补充"升级为整套 look 的主语<a class="src" href="https://www.luxurywatcher.com/zh-Hans/article/35500">LuxuryWatcher</a></li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><span class="dot"></span><h3>TikTok</h3></div>
+      <ul class="notes">
+        <li><b>Charm 挂件项链</b>（maximalist charm）替代简单吊坠，是最大的单一趋势<a class="src" href="https://unique-accessories.com/blog/tiktok-jewellery-trends-2026/">Unique Accessories</a></li>
+        <li>手链叠戴、彩宝"不完美堆叠"同步走高<a class="src" href="https://unique-accessories.com/blog/tiktok-jewellery-trends-2026/">Unique Accessories</a></li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><span class="dot"></span><h3>Instagram</h3></div>
+      <ul class="notes">
+        <li>金色调仍主导；几何 / 圆形吊坠 + 个性化字母钻石 + 再生金<a class="src" href="https://nvrfashion.com/blogs/news/instagram-viral-jewellery-styles-in-2026">NVR Fashion</a><a class="src" href="https://granddiamonds.com/blog/instagram-worthy-jewelry-everyone-will-copy-in-2026/">Grand Diamonds</a></li>
+        <li>民族元素混搭西式穿搭走红<a class="src" href="https://nvrfashion.com/blogs/news/instagram-viral-jewellery-styles-in-2026">NVR Fashion</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="s4">
+    <div class="sec-head"><span class="sec-num">04</span><h2>商家动态</h2></div>
+    <ul class="notes">
+      <li><b>LVMH</b>：H1 2026 珠宝腕表收入 <b>€52.3 亿</b>，利润 +9% 至 €8.31 亿；是集团增长最快板块，同比 <b>+11%</b><a class="src" href="https://heerazhaveraat.com/tiffany-co-and-bvlgari-power-lvmh-jewellery-growth-in-h1-2026/">Heera Zhaveraat</a><a class="src" href="https://www.jckonline.com/editorial-article/lvmh-q2-2026-rises/">JCK</a></li>
+      <li><b>Tiffany</b>：Blue Book 2026 高定系列《Hidden Garden》反响"极佳"，门店翻新推进中<a class="src" href="https://www.jckonline.com/editorial-article/lvmh-q2-2026-rises/">JCK</a></li>
+      <li><b>Bulgari</b>：发布高级珠宝与腕表全新艺术方向<a class="src" href="https://heerazhaveraat.com/tiffany-co-and-bvlgari-power-lvmh-jewellery-growth-in-h1-2026/">Heera Zhaveraat</a></li>
+      <li><b>Signet</b>：FY2026 销售额 $68 亿，约 2,600 家门店<a class="src" href="https://promise.jewelry/blogs/news/according-to-a-recent-report-by-statista-the-top-five-largest-jewelry-companies-in-the-world-by-rev">Promise Jewelry</a></li>
+      <li><b>Pandora</b>：2025 年收入 DKK 325 亿（约 €44 亿），约 2,800 家概念店<a class="src" href="https://promise.jewelry/blogs/news/according-to-a-recent-report-by-statista-the-top-five-largest-jewelry-companies-in-the-world-by-rev">Promise Jewelry</a></li>
+      <li><b>结构性信号</b>：真奢（Richemont）上行、轻奢 / 大众（Signet）下行，市场正在分层<a class="src" href="https://unitymarketingonline.com/jewelry-market-divides-as-true-luxury-richemont-rises-and-accessible-signet-falls/">Unity Marketing</a></li>
+    </ul>
+  </section>
+
+  <section id="s5">
+    <div class="sec-head"><span class="sec-num">05</span><h2>独立设计师品牌</h2></div>
+
+    <div class="block">
+      <div class="block-head"><span class="dot"></span><h3>被点名「2026 年会爆发」的 6 位新锐</h3><span class="tag">National Jeweler</span></div>
+      <div class="designers">
+        <div class="designer">
+          <div class="d-name">Bijules <span>Jules Kim · 纽约+米兰</span></div>
+          <div class="d-desc">2002 年创立，指甲戒 / 可变形珠宝的开创者，街头感 × 高级珠宝<a class="src" href="https://nationaljeweler.com/articles/14628-6-jewelry-designers-poised-to-have-a-breakout-year-in-2026">National Jeweler</a></div>
+        </div>
+        <div class="designer">
+          <div class="d-name">By Pariah <span>Sophie Howard · 伦敦</span></div>
+          <div class="d-desc">可持续 + 再生贵金属，极简雕塑感，价格带友好</div>
+        </div>
+        <div class="designer">
+          <div class="d-name">Jade Ruzzo <span>美国</span></div>
+          <div class="d-desc">复古好莱坞气质，长耳线 + 彩色宝石，红毯常客</div>
+        </div>
+        <div class="designer">
+          <div class="d-name">Lionheart <span>Joy Haugaard</span></div>
+          <div class="d-desc">硬核金属感 + 宝石镶嵌，中性风，男女通吃</div>
+        </div>
+        <div class="designer">
+          <div class="d-name">Vanessa Fernández Studio</div>
+          <div class="d-desc">拉美文化叙事，有机形态与手工肌理</div>
+        </div>
+        <div class="designer">
+          <div class="d-name">Zahn-Z <span>Hiba Husayni</span></div>
+          <div class="d-desc">建筑感强，Art Deco 复兴路线<span class="badge">COUTURE 得奖</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><span class="dot"></span><h3>COUTURE 2026 设计大奖</h3><span class="tag">12 个类别</span></div>
+      <ul class="notes">
+        <li><b>Pen Mané</b> 一人拿下两项大奖，是今年最大赢家<a class="src" href="https://instoremag.com/couture-2026-design-awards-names-winners-across-12-categories-honors-edelstein-and-mohr/">InStore</a></li>
+        <li><b>Uniform Object</b> 获 Best in Bridal —— 极简建筑感婚戒方向<a class="src" href="https://instoremag.com/couture-2026-design-awards-names-winners-across-12-categories-honors-edelstein-and-mohr/">InStore</a></li>
+        <li><b>Zahn-Z</b> 的「Big Zaha Art Deco」戒指拿下「4 万美元以下最佳钻石作品」——与 breakout 名单交叉验证<a class="src" href="https://gem-spectrum.com/2026/05/31/2026-couture-design-awards-was-a-celebration-of-design-and-community-with-full-winners-list/">Gem Spectrum</a></li>
+        <li>高定组：<b>Ashna Mehta</b> 第一、<b>Saboo Fine Jewels</b> 第二、<b>Austy Lee 李尚锐</b>（香港）第三<a class="src" href="https://gem-spectrum.com/2026/05/31/2026-couture-design-awards-was-a-celebration-of-design-and-community-with-full-winners-list/">Gem Spectrum</a></li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><span class="dot"></span><h3>8 月新动态</h3></div>
+      <ul class="notes">
+        <li><b>Awe Inspired × Collina Strada</b>：洛杉矶品牌在 SS26 秀场推出首次珠宝联名，被评为"整场秀真正的主角"<a class="src" href="https://www.whowhatwear.com/indie-jewelry-brands">Who What Wear</a></li>
+        <li><b>designboom 八月 drop</b>：主题「time + structure」，收录 3D 打印雕塑感项链、矿石戒指等建筑派独立设计<a class="src" href="https://www.designboom.com/design/designboom-shop-drop-august-2026-limited-release-watches-architectural-jewelry/">designboom</a></li>
+        <li><b>JADE by Monica &amp; Karishma</b> 秋冬系列《The Hands That Remember》，印度传统工艺（Bandhani、Ajrakh、zardozi）的当代转译<a class="src" href="https://www.harpersbazaar.in/fashion/story/augusts-biggest-fashion-news-designer-collections-and-luxury-launches-1433002-2026-08-04">Bazaar India</a></li>
+        <li><b>Nungu Diamonds</b>（非洲夫妻档）与 <b>Dorian Webb</b>（加州）进入 Zales 的 Designer Edit ——独立设计师被主流零售收编的典型案例<a class="src" href="https://s26.q4cdn.com/755441662/files/doc_news/Zales-Expands-its-Designer-Edit-with-Nungu-Diamonds--Dorian-Webb-2024.pdf">Zales</a></li>
+      </ul>
+    </div>
+
+    <div class="callout">
+      <b>盯梢名单已建立 · 32 个品牌</b><br>
+      国内 6（Borland 宝蓝、Jossie Chow、Zhan Jewelry、Anna Hu、Johnny Yu、Longhong Ziwei）· 美国 9 · 欧洲 4 · 日韩 4 · 绿松石银饰匠人 8+。
+      「用户亲自指定」分组目前为空 —— 把你在关注的品牌名发给 Claude，会以最高优先级每天单独追踪。
+    </div>
+  </section>
+
+  <div class="colophon">
+    珠宝日报 · 每日 08:00 自动更新<br>
+    数据口径见各条出处链接 · 价格随行就市，请以来源原文为准<br>
+    本期价格数据取自 2026-08-06 至 08-10 的公开报道
+  </div>
+
+</div>
+</body>
+</html>
