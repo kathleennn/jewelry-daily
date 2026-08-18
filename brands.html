@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>品牌档案 · 珠宝日报</title>
+<meta name="description" content="珠宝品牌背景档案：定位、规模、工艺特点与关键动态。">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="品牌档案">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%92%8E</text></svg>">
+<style>
+  :root{
+    --ground:#F6F7F9; --surface:#FFFFFF; --ink:#14181F; --muted:#5F6B7A;
+    --faint:#8A96A5; --hairline:#E3E6EB; --accent:#0B8C86; --accent-soft:#E2F1F0;
+    --gold:#B4841C; --blue:#4A6FA5; --violet:#6E5A9E; --rose:#A63D5B;
+    --warn:#B4442F;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --ground:#0E1216; --surface:#151A20; --ink:#E8ECF1; --muted:#93A0B0;
+      --faint:#6D7A8A; --hairline:#242B34; --accent:#3FD0C4; --accent-soft:#133039;
+      --gold:#E0AE4A; --blue:#7FA6DC; --violet:#A794D6; --rose:#E0788F;
+      --warn:#F08A72;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#0E1216; --surface:#151A20; --ink:#E8ECF1; --muted:#93A0B0;
+    --faint:#6D7A8A; --hairline:#242B34; --accent:#3FD0C4; --accent-soft:#133039;
+    --gold:#E0AE4A; --blue:#7FA6DC; --violet:#A794D6; --rose:#E0788F;
+    --warn:#F08A72;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--ground); color:var(--ink); line-height:1.62;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB",sans-serif;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:0 18px 64px}
+
+  /* ---- tabs ---- */
+  .tabs{
+    position:sticky;top:0;z-index:20;background:var(--ground);
+    border-bottom:1px solid var(--hairline);margin:0 -18px 0;padding:0 18px;
+    display:flex;gap:2px;
+  }
+  .tabs a{
+    flex:1;text-align:center;padding:13px 8px 11px;font-size:14px;font-weight:600;
+    color:var(--faint);text-decoration:none;border-bottom:2px solid transparent;
+  }
+  .tabs a[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
+
+  .masthead{padding:26px 0 6px}
+  .kicker{
+    font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--accent);font-weight:600;margin-bottom:7px;
+  }
+  h1{font-size:29px;font-weight:800;margin:0 0 8px;letter-spacing:-.01em}
+  .standfirst{font-size:14px;color:var(--muted);margin:0}
+
+  .toc{
+    display:flex;flex-wrap:wrap;gap:7px;margin:20px 0 8px;
+    padding-bottom:18px;border-bottom:1px solid var(--hairline);
+  }
+  .toc a{
+    font-size:12.5px;padding:5px 11px;border:1px solid var(--hairline);
+    border-radius:999px;color:var(--muted);text-decoration:none;background:var(--surface);
+  }
+
+  h2{
+    font-size:17px;font-weight:800;margin:34px 0 4px;padding-top:6px;scroll-margin-top:56px;
+    display:flex;align-items:center;gap:8px;
+  }
+  h2 .bar{width:3px;height:16px;border-radius:2px;background:var(--tone,var(--accent));flex:none}
+  .tier-note{font-size:12.5px;color:var(--faint);margin:0 0 16px 11px}
+
+  .card{
+    background:var(--surface);border:1px solid var(--hairline);border-radius:11px;
+    padding:14px 15px;margin-bottom:11px;
+  }
+  .name{
+    font-size:15.5px;font-weight:700;margin:0 0 2px;
+    display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;
+  }
+  .name .orig{font-weight:400;font-size:12.5px;color:var(--faint)}
+  .pick{
+    font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.06em;
+    padding:2px 6px;border-radius:4px;background:var(--accent-soft);color:var(--accent);
+    text-transform:uppercase;
+  }
+  .pitch{font-size:13.5px;color:var(--muted);margin:0 0 10px}
+
+  dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:13px}
+  dt{color:var(--faint);white-space:nowrap}
+  dd{margin:0;color:var(--ink)}
+  dd b{font-variant-numeric:tabular-nums}
+
+  .srcs{margin-top:10px;display:flex;flex-wrap:wrap;gap:5px}
+  .srcs a{
+    font-family:var(--mono);font-size:10.5px;color:var(--accent);text-decoration:none;
+    background:var(--accent-soft);border-radius:5px;padding:2px 7px;
+  }
+  .srcs a::before{content:"↗ "}
+
+  .flag{
+    margin-top:10px;padding:9px 11px;border-radius:8px;font-size:12.5px;line-height:1.55;
+    background:rgba(180,68,47,.09);color:var(--ink);border-left:3px solid var(--warn);
+  }
+  .flag b{color:var(--warn)}
+
+  .compact{font-size:13.2px;color:var(--muted);margin:0}
+  .compact b{color:var(--ink);font-weight:650}
+
+  .colophon{
+    margin-top:44px;padding-top:18px;border-top:1px solid var(--hairline);
+    font-family:var(--mono);font-size:11.5px;color:var(--faint);line-height:1.8;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <nav class="tabs">
+    <a href="./">📰 日报</a>
+    <a href="./brands.html" aria-current="page">💎 品牌档案</a>
+  </nav>
+
+  <header class="masthead">
+    <div class="kicker">Brand Dossier</div>
+    <h1>品牌档案</h1>
+    <p class="standfirst">背景、规模、工艺特点与关键动态。这页是<strong>静态参考</strong>，不随日报每天变动——日报只写增量动态，要查"这家是谁"就来这里。</p>
+  </header>
+
+  <div class="toc">
+    <a href="#pick-major">自选 · 成熟独立</a>
+    <a href="#pick-new">自选 · 新锐</a>
+    <a href="#intl">国际新锐</a>
+    <a href="#cn">国内 · 华人</a>
+    <a href="#turquoise">绿松石 · 银饰</a>
+  </div>
+
+  <!-- ===================== 自选 · 成熟独立 ===================== -->
+  <h2 id="pick-major" style="--tone:var(--gold)"><span class="bar"></span>自选 · 成熟独立</h2>
+  <p class="tier-note">有门店网络、公开营收或资本动作。动态归入日报第四板块「商家动态」，跟集团那批一起看。</p>
+
+  <div class="card">
+    <p class="name">David Yurman <span class="pick">自选</span></p>
+    <p class="pitch">"雕塑家做珠宝"——把一个符号做深四十年的美国轻奢标杆。</p>
+    <dl>
+      <dt>创立</dt><dd>1980 年，David &amp; Sybil Yurman 夫妇，纽约</dd>
+      <dt>出身</dt><dd>David 15 岁随雕塑家 Ernesto Gonzalez 学焊接，<b>雕塑出身而非珠宝科班</b></dd>
+      <dt>图腾</dt><dd>Cable 手镯。1970s 末在 Tribeca 用 50 英尺钢丝为妻子拧出第一只，1983 年推出</dd>
+      <dt>规模</dt><dd>约 <b>50</b> 家自营店（美/加/港/法）+ 全球 <b>300+</b> 授权批发点</dd>
+      <dt>员工</dt><dd><b>1,000–5,000</b> 人</dd>
+      <dt>所有权</dt><dd>私人持股，<b>未被任何集团收购</b></dd>
+    </dl>
+    <div class="flag">
+      <b>营收数字存疑</b>：第三方数据商口径矛盾——growjo 报约 10 亿美元总营收，ecommercedb 报 2025 年电商约 7,500 万美元。它是私人公司不披露财报，两者都是<b>估算而非审计数据</b>，只能当量级参考。
+    </div>
+    <div class="srcs">
+      <a href="https://www.1stdibs.com/introspective-magazine/david-yurman/">1stDibs</a>
+      <a href="https://www.phaidon.com/en-us/blogs/stories/the-story-behind-david-yurmans-cable-bracelet">Phaidon</a>
+      <a href="https://www.davidyurman.com/world-of-yurman/stories/heritage/making-of-sculpted-cable-collection.html">官网</a>
+      <a href="https://www.zoominfo.com/c/david-yurman-enterprises-llc/33607094">ZoomInfo</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="name">Jessica McCormack <span class="pick">自选</span></p>
+    <p class="pitch">梅菲尔的"钻石日常化"——让传家级钻石配牛仔 T 恤也能穿。正在高速起飞。</p>
+    <dl>
+      <dt>创始人</dt><dd>新西兰人，拍卖师之女，25 岁赴伦敦入苏富比实习</dd>
+      <dt>合伙人</dt><dd>Michael Rosenfeld，第三代钻石商，苏富比时期结识</dd>
+      <dt>创立</dt><dd>2008 年，起家于 Clerkenwell 小工作室</dd>
+      <dt>旗舰</dt><dd>2013 年拿下梅菲尔 Carlos Place 7 号<b>六层联排别墅</b></dd>
+      <dt>营收</dt><dd>2023 <b>£2,800 万</b> → 2024 <b>£3,600 万</b>（约 $4,850 万）</dd>
+      <dt>增速</dt><dd>2025 Q1 销售订单同比 <b>+近 90%</b></dd>
+      <dt>融资</dt><dd>已募 <b>$3,060 万</b>，<b>阿涅利家族 / Lingotto</b> 入股</dd>
+      <dt>员工</dt><dd>约 <b>116</b> 人，横跨三大洲</dd>
+      <dt>门店</dt><dd>梅菲尔旗舰、Sloane Street（2023）、<b>纽约麦迪逊大道首店（2025）</b>、Harrods 专柜</dd>
+      <dt>客户</dt><dd>Zendaya、Billie Eilish；Zoë Kravitz 任品牌缪斯</dd>
+    </dl>
+    <div class="srcs">
+      <a href="https://wwd.com/accessories-news/jewelry/jeweler-jessica-mccormack-investment-agnelli-fund-sales-soar-1236723667/">WWD</a>
+      <a href="https://rapaport.com/magazine-article/from-london-to-new-york-jessica-mccormacks-next-big-move/">Rapaport</a>
+      <a href="https://luxurylondon.co.uk/style/watches-and-jewellery/jewellery/jessica-mccormack-interview/">Luxury London</a>
+      <a href="https://tracxn.com/d/companies/jessica-mccormack/__rs_mAIRUOSMohF0cRBW2TLd52WFwpAeCkZb8W17aSqI">Tracxn</a>
+    </div>
+  </div>
+
+  <!-- ===================== 自选 · 新锐 ===================== -->
+  <h2 id="pick-new" style="--tone:var(--rose)"><span class="bar"></span>自选 · 新锐与工作室</h2>
+  <p class="tier-note">单人或小团队、手作定制为主、尚无公开财务数据。动态归入日报第五板块。</p>
+
+  <div class="card">
+    <p class="name">Kindred Lubeck <span class="orig">品牌名 Artifex Fine Jewelry</span> <span class="pick">自选</span></p>
+    <p class="pitch">纽约单人金匠。古典手工雕刻 + 反量产，一年只做约 100 枚。</p>
+    <dl>
+      <dt>身份</dt><dd>金匠 + 手工雕刻师 + 古董珠宝收藏者</dd>
+      <dt>出身</dt><dd>佛州 Neptune Beach，父亲 Jay Lubeck 是当地知名金匠；24 岁到父亲店里兼职，疫情期间正式学金工，从银转金</dd>
+      <dt>落脚</dt><dd>2024 年 6 月搬到纽约，开设自有工作室</dd>
+      <dt>引爆点</dt><dd><b>2025 年 8 月</b>，其设计的戒指出现在 Taylor Swift 与 Travis Kelce 订婚，随后推出 Artifex Bridal 婚戒线</dd>
+      <dt>产能</dt><dd>明确表示"<b>量产完全违背品牌内核</b>"，计划每季度约 <b>25 枚</b>戒指</dd>
+      <dt>近期</dt><dd>与<b>苏富比</b>合作，三枚独一无二金戒进入 Gem Drop 专场；受邀在纽约 92NY 演讲</dd>
+    </dl>
+    <div class="srcs">
+      <a href="https://www.distractify.com/p/kindred-lubeck-artifex-fine-jewelry-designer">Distractify</a>
+      <a href="https://www.complex.com/pop-culture/a/holly-riordan/taylor-swift-engagement-ring-designer-launches-brand">Complex</a>
+      <a href="https://www.jckonline.com/editorial-article/artifex-kindred-lubeck-sothebys/">JCK · 苏富比</a>
+      <a href="https://kindredlubeckfinejewelry.com/">官网</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="name">Irodori Stone <span class="orig">彩 · 日本</span> <span class="pick">自选</span></p>
+    <p class="pitch">日本彩宝买手型品牌，主打大师切工的独一无二单石。<b>与你的品类最贴。</b></p>
+    <dl>
+      <dt>品类</dt><dd>蓝宝、红宝、祖母绿、坦桑石、彩钻，以及蓝方石（アウイナイト）等小众品种</dd>
+      <dt>特点</dt><dd>大量采用 <b>John Dyer、Munsteiner</b> 等名家设计切工——日本彩宝圈的硬通货</dd>
+      <dt>价格带</dt><dd>¥19,000–230,000 日元，主力 ¥25,000–150,000（约合人民币 1,200–7,500）</dd>
+      <dt>形态</dt><dd>几乎全是<b>独一无二单品</b>，逐颗标注克拉、切工、证书</dd>
+      <dt>主张</dt><dd>强调"有意识地挑选"而非堆库存，选石标准是能否打动人心</dd>
+    </dl>
+    <div class="srcs">
+      <a href="https://irodoristone.com/">官网</a>
+      <a href="https://www.instagram.com/irodoristone_jewelry/">Instagram</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="name">Daniel Yu <span class="pick">自选</span></p>
+    <p class="pitch">洛杉矶定制工作室，建筑学背景，"珠宝是内心世界的建筑"。</p>
+    <dl>
+      <dt>所在</dt><dd>洛杉矶 Arts District，手工制作</dd>
+      <dt>模式</dt><dd>design-led、made-to-order，不备库存，主攻定制订婚戒与独一无二委托件</dd>
+      <dt>背景</dt><dd>建筑学出身，强调可持续</dd>
+      <dt>计划</dt><dd>2026 年拟参加 <b>Couture Las Vegas</b>，并在拍卖预展中展示部分作品</dd>
+    </dl>
+    <div class="flag">
+      <b>信源警告</b>：网上流传的"第一年营收破 100 万美元"只出现在<b>品牌自己发的通稿</b>里（Yahoo Finance 的 press release、Digital Journal 的付费发稿渠道），<b>没有任何独立行业媒体报道过</b>。日报只写可验证事实；营收类自述数据会标注「品牌自述」或不写。若他真参展 Couture 并被 National Jeweler / JCK / WWD 报道，那才是可信的起量信号。
+    </div>
+    <div class="srcs">
+      <a href="https://www.danielyujewelry.com/">官网</a>
+      <a href="https://www.instagram.com/danielyu_jewelry/">Instagram</a>
+    </div>
+  </div>
+
+  <!-- ===================== 国际新锐 ===================== -->
+  <h2 id="intl" style="--tone:var(--blue)"><span class="bar"></span>国际新锐</h2>
+  <p class="tier-note">常规盯梢名单。已小有名气、尚未被大集团收编。</p>
+
+  <div class="card">
+    <p class="name">Pen Mané</p>
+    <p class="pitch">2026 年 COUTURE 最大赢家，一人拿下两项大奖。</p>
+    <dl>
+      <dt>获奖</dt><dd>COUTURE 2026 <b>最佳创新设计 + 编辑之选</b>双料</dd>
+      <dt>获奖作</dt><dd>Wild Coast 系列黑钛项圈，镶 3 克拉 Asscher 切割钻石</dd>
+      <dt>履历</dt><dd>主创曾跨 Dior Joaillerie、Graff、David Yurman、Hemmerle</dd>
+    </dl>
+    <div class="srcs">
+      <a href="https://instoremag.com/couture-2026-design-awards-names-winners-across-12-categories-honors-edelstein-and-mohr/">InStore</a>
+      <a href="https://gjepc.org/solitaire/creativity-triumphs-at-the-2026-couture-design-awards/">Solitaire</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="name">Zahn-Z <span class="orig">Hiba Husayni</span></p>
+    <p class="pitch">建筑感 Art Deco 复兴，连续两年 COUTURE 获奖。</p>
+    <dl>
+      <dt>获奖</dt><dd>COUTURE 2026「4 万美元以下最佳钻石珠宝」——Big Zaha Art Deco 戒指</dd>
+      <dt>入选</dt><dd>David Yurman 导师计划 5 位决赛设计师之一</dd>
+      <dt>点名</dt><dd>National Jeweler「2026 年最具爆发潜力设计师」</dd>
+    </dl>
+    <div class="srcs">
+      <a href="https://nationaljeweler.com/articles/14628-6-jewelry-designers-poised-to-have-a-breakout-year-in-2026">National Jeweler</a>
+      <a href="https://nationaljeweler.com/articles/15007-design-atelier-brands-have-a-big-night-at-emotional-couture-design-awards">NJ · COUTURE</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="name">Vanessa Fernández Studio</p>
+    <p class="pitch">拉美文化叙事，有机形态与手工肌理。</p>
+    <dl>
+      <dt>获奖</dt><dd>COUTURE 2026「4 万美元以上最佳彩色宝石」，获奖项链镶 <b>32 克拉+</b> 金绿柱石</dd>
+      <dt>点名</dt><dd>National Jeweler 2026 爆发潜力名单</dd>
+    </dl>
+    <div class="srcs">
+      <a href="https://www.jckonline.com/editorial-article/britts-pick-vanessa-fernandez/">JCK</a>
+      <a href="https://www.jckonline.com/editorial-article/ep-115-vanessa-fernandez/">JCK 播客</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="name">Uniform Object</p>
+    <p class="pitch">极简建筑感婚戒，进了 Bergdorf Goodman。</p>
+    <dl>
+      <dt>获奖</dt><dd>COUTURE 2026 <b>最佳新娘珠宝</b>（Mantel 戒指）</dd>
+      <dt>新系列</dt><dd>Machina</dd>
+      <dt>渠道</dt><dd>Bergdorf Goodman 有售</dd>
+    </dl>
+    <div class="srcs">
+      <a href="https://instoremag.com/couture-2026-design-awards-names-winners-across-12-categories-honors-edelstein-and-mohr/">InStore</a>
+      <a href="https://www.jckonline.com/editorial-article/uniform-object-machina/">JCK</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="name">Bijules <span class="orig">Jules Kim</span></p>
+    <p class="pitch">纽约 + 米兰，指甲戒与可变形珠宝的开创者，街头感 × 高级珠宝。</p>
+    <dl>
+      <dt>创立</dt><dd>2002 年</dd>
+      <dt>近期</dt><dd>"Shoot It Hot" 运动珍珠系列于 The Couture Show 2026 首发；另开设个人工作室 STUDIO JULES</dd>
+      <dt>点名</dt><dd>National Jeweler 2026 爆发潜力名单</dd>
+    </dl>
+    <div class="srcs">
+      <a href="https://www.jckonline.com/editorial-article/get-to-know-jules-kim-of-bijules-jewelry/">JCK</a>
+      <a href="https://www.bijules.me/">官网</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="name">Lionheart <span class="orig">Joy Haugaard</span></p>
+    <p class="pitch">硬核金属感 + 宝石镶嵌，中性风，男女通吃。</p>
+    <dl>
+      <dt>新系列</dt><dd>2026-07-30 推出 <b>Sacred Heart</b>，55 件 18K 金 + 宝石，融合十字、天使翼、大卫星、恶魔之眼等信仰符号</dd>
+      <dt>点名</dt><dd>National Jeweler 2026 爆发潜力名单；Forbes 专文报道</dd>
+    </dl>
+    <div class="srcs">
+      <a href="https://www.retail-jeweller.com/news-and-insight/lionheart-launches-sacred-heart-collection-30-07-2026/">Retail Jeweller</a>
+      <a href="https://www.forbes.com/sites/kyleroderick/2026/05/19/lionhearts-expressive-gold-jewels-embody-luxurious-heirloom-chic/">Forbes</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="name">Jade Ruzzo</p>
+    <p class="pitch">复古好莱坞气质，长耳线 + 彩色宝石，红毯常客。</p>
+    <dl>
+      <dt>标签</dt><dd>Fashionista 形容为"永恒但充满态度"</dd>
+      <dt>点名</dt><dd>National Jeweler 2026 爆发潜力名单</dd>
+    </dl>
+    <div class="srcs">
+      <a href="https://fashionista.com/2026/04/jade-ruzzo-fine-jewelry-brand">Fashionista</a>
+      <a href="https://nationaljeweler.com/articles/15091-jade-ruzzo-s-new-collection-embodies-the-art-of-being-a-lady">National Jeweler</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="name">By Pariah <span class="orig">Sophie Howard · 伦敦</span></p>
+    <p class="pitch">再生贵金属 + 极简雕塑感，价格带友好。</p>
+    <dl>
+      <dt>材质</dt><dd>100% 回收金银 + 天然无处理宝石</dd>
+      <dt>近期</dt><dd>2026 Resort 系列；Emerald Reverie 系列</dd>
+      <dt>点名</dt><dd>National Jeweler 2026 爆发潜力名单</dd>
+    </dl>
+    <div class="srcs">
+      <a href="https://bypariah.com/en-us/collections/emerald-reverie">官网</a>
+      <a href="https://www.thejewelleryeditor.com/brands/by-pariah/">Jewellery Editor</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="name">Awe Inspired <span class="orig">洛杉矶</span></p>
+    <p class="pitch">女神符号叙事，善做名人与时装联名。</p>
+    <dl>
+      <dt>联名</dt><dd>与 NYFW 品牌 <b>Collina Strada</b> 推出 19 件系列（$225–1,145）；与 Jhené Aiko 合作 "Westside Whimsy"</dd>
+      <dt>动向</dt><dd>据 JCK 报道正加大黄金投入</dd>
+    </dl>
+    <div class="srcs">
+      <a href="https://variety.com/2025/shopping/news/collina-strada-awe-inspired-jewelry-shop-online-1236512867/">Variety</a>
+      <a href="https://www.jckonline.com/editorial-article/awe-inspire-gold/">JCK</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="name">Kinn Studio</p>
+    <p class="pitch">再生 14K 金日常金饰，移民叙事——做中/日/韩文字铭牌项链。</p>
+    <dl>
+      <dt>门店</dt><dd>2026 年 2 月开设<b>纽约首家实体店</b></dd>
+      <dt>近期</dt><dd>天然黄钻五件套胶囊系列；与 Prince 联名祖母绿系列</dd>
+    </dl>
+    <div class="srcs">
+      <a href="https://fashionista.com/2026/04/kinn-fine-jewelry-brand">Fashionista</a>
+      <a href="https://kinnstudio.com/">官网</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="name">Austy Lee 李尚锐 <span class="orig">香港</span></p>
+    <p class="pitch">大胆艺术化的高级定制，色彩与造型极强。</p>
+    <dl>
+      <dt>获奖</dt><dd>COUTURE 2026 <b>高级定制组季军</b></dd>
+      <dt>荣誉</dt><dd>入列"全球奢侈珠宝腕表百强"</dd>
+      <dt>地址</dt><dd>香港上环皇后大道中 176 号</dd>
+    </dl>
+    <div class="srcs">
+      <a href="https://gem-spectrum.com/2026/05/31/2026-couture-design-awards-was-a-celebration-of-design-and-community-with-full-winners-list/">Gem Spectrum</a>
+      <a href="https://luxurylifestyleawards.com/experience/austy-lee-company-limited-jewelry">LLA</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="name">Jiwon Choi <span class="orig">韩国</span></p>
+    <p class="pitch">14K/18K/铂金高定，身份认同 × 现代流行文化。</p>
+    <dl>
+      <dt>近期</dt><dd>为 Suki Waterhouse 新专辑《LOVELAND》及 2026 巡演定制珠宝</dd>
+    </dl>
+    <div class="srcs">
+      <a href="https://jiwonchoi.com/blogs/news">官网动态</a>
+      <a href="https://notjustalabel.com/jiwon-choi">NJAL</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="name">NUNCHI</p>
+    <p class="pitch">韩国文化根性的永恒造型，全定制、金属与宝石可选。</p>
+    <dl>
+      <dt>近期</dt><dd>2026 年 4 月在旧金山 Renegade Craft 办品牌<b>首个西海岸快闪</b></dd>
+      <dt>创始人</dt><dd>Jane Dua</dd>
+    </dl>
+    <div class="srcs">
+      <a href="https://www.livenunchi.com/">官网</a>
+      <a href="https://www.wolfandbadger.com/us/designers/nunchi/">Wolf &amp; Badger</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="name">Naomi Seoul</p>
+    <p class="pitch">首尔钟路匠人手工，14K/18K 实心金，传统工艺 × 现代设计。</p>
+    <div class="srcs"><a href="https://www.naomiseoul.com/">官网</a></div>
+  </div>
+
+  <div class="card">
+    <p class="name">Pascale Monvoisin <span class="orig">巴黎</span></p>
+    <p class="pitch">2009 年创立，精致材质 × 童趣叙事，全手工制作。</p>
+    <div class="srcs">
+      <a href="https://pascalemonvoisin.com/en/20-new-arrivals">官网</a>
+      <a href="https://www.creativeboom.com/inspiration/independent-jewellery-designers/">Creative Boom</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="name">AKIND <span class="orig">北欧</span></p>
+    <p class="pitch">100% 再生 14K/18K 金，极简可持续路线。</p>
+    <div class="srcs"><a href="https://akindstore.com/blogs/guides/best-sustainable-fine-jewelry-europe-2026">品牌指南</a></div>
+  </div>
+
+  <div class="card">
+    <p class="name">Adriana <span class="orig">伦敦</span></p>
+    <p class="pitch">2018 年创立，Parsons Paris + 罗马 IED 出身，再生 9ct 金伦敦工作室手工。</p>
+    <div class="srcs">
+      <a href="https://www.adrianafj.com/en-us/collections/all">官网</a>
+      <a href="https://www.creativeboom.com/inspiration/independent-jewellery-designers/">Creative Boom</a>
+    </div>
+  </div>
+
+  <!-- ===================== 国内 / 华人 ===================== -->
+  <h2 id="cn" style="--tone:var(--violet)"><span class="bar"></span>国内 · 华人</h2>
+  <p class="tier-note">国内可信信源有限，中文搜索里大量"十大品牌榜"是付费软文，已列黑名单。以下均来自独立媒体或官方渠道。</p>
+
+  <div class="card">
+    <p class="name">Borland 宝蓝 <span class="orig">杭州</span></p>
+    <p class="pitch">非遗花丝镶嵌 × 当代设计。<b>目前国内最受资本关注的珠宝新锐。</b></p>
+    <dl>
+      <dt>融资</dt><dd>2025 年 12 月完成 <b>1 亿元人民币 A 轮</b></dd>
+      <dt>投资方</dt><dd><b>Kering Ventures 领投</b>，联合 Challengers Venture Capital、顺为资本</dd>
+      <dt>产能</dt><dd>杭州工坊 <b>200 名工匠</b>手作</dd>
+      <dt>工艺</dt><dd>花丝镶嵌（国家级非遗）+ 传统黄金工艺</dd>
+    </dl>
+    <div class="srcs">
+      <a href="https://wwd.com/accessories-news/jewelry/borland-chinese-gold-jewerly-kering-1238526606/">WWD</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="name">Longhong Ziwei <span class="orig">品牌名 Soft Mountains · 上海</span></p>
+    <p class="pitch">把彝族濒危银作工艺转译成极简当代设计。</p>
+    <dl>
+      <dt>入选</dt><dd><b>Kering CRAFT</b>（开云 × 上海时装周）首批创意驻留，全球仅 3 位珠宝设计师入选之一</dd>
+      <dt>工艺</dt><dd>彝族镂空银珠、层叠散粒等濒危传统银作</dd>
+    </dl>
+    <div class="srcs">
+      <a href="https://www.jckonline.com/editorial-article/kering-jewelry-designers-craft/">JCK</a>
+      <a href="https://fashionunited.uk/news/fashion/kering-craft-discovering-chinas-new-creative-guard/2026033087155">FashionUnited</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="name">Johnny Yu 于庚艺</p>
+    <p class="pitch">VOGUE China Fashion Fund 2025 珠宝组冠军。</p>
+    <dl>
+      <dt>荣誉</dt><dd>VOGUE China Fashion Fund <b>2025 珠宝组冠军</b>；出席 2026 年 4 月第四届启动仪式对谈</dd>
+      <dt>为什么值得跟</dt><dd>VOGUE CFF <b>设有独立珠宝组</b>，是国内最靠谱的新锐设计师风向标之一</dd>
+    </dl>
+    <div class="srcs">
+      <a href="https://finance.sina.com.cn/roll/2026-04-03/doc-inhteyif8874650.shtml">新浪财经</a>
+      <a href="https://www.chinadaily.com.cn/a/202604/03/WS69cf5a06a310d6866eb41a2e.html">China Daily</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="name">Anna Hu 胡茵菲</p>
+    <p class="pitch">华人高级珠宝的国际标杆，作品跨四大博物馆展出。</p>
+    <dl>
+      <dt>定位</dt><dd>旅欧珠宝艺术家，从艺术史汲取灵感；拍卖与红毯端的华人代表</dd>
+      <dt>跟踪重点</dt><dd>新作发布、拍卖成交、博物馆展览</dd>
+    </dl>
+    <div class="srcs">
+      <a href="https://zh.wikipedia.org/zh-hans/%E8%83%A1%E8%8C%B5%E8%8F%B2">维基百科</a>
+      <a href="https://alive.businessweekly.com.tw/single/Index/ARTL001002138">商业周刊 alive</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="name">Jossie Chow <span class="orig">上海</span></p>
+    <p class="pitch">艺术导向的定制工作室，有 Oriental Jade 玉石东方美学线。</p>
+    <div class="srcs"><a href="https://english.shanghai.gov.cn/en-ShanghaiStyle/20260527/e1868d96559c49369b89d997ef40ef5a.html">上海市政府 Shanghai Style</a></div>
+  </div>
+
+  <div class="card">
+    <p class="name">Zhan Jewelry <span class="orig">上海</span></p>
+    <p class="pitch">主张珠宝是日常生活的延伸，与匠人及新锐设计师合作。</p>
+    <div class="srcs"><a href="https://english.shanghai.gov.cn/en-ShanghaiStyle/20260527/e1868d96559c49369b89d997ef40ef5a.html">上海市政府 Shanghai Style</a></div>
+  </div>
+
+  <!-- ===================== 绿松石 / 银饰 ===================== -->
+  <h2 id="turquoise" style="--tone:var(--accent)"><span class="bar"></span>绿松石 · 银饰</h2>
+  <p class="tier-note">美国西南部原住民银匠体系，是绿松石内容最硬的叙事来源。</p>
+
+  <div class="card">
+    <p class="name">Kingman 绿松石矿 <span class="orig">亚利桑那</span></p>
+    <p class="pitch">美国现存<b>最后一座商业开采</b>的绿松石矿。</p>
+    <dl>
+      <dt>运营</dt><dd>Colbaugh 家族</dd>
+      <dt>特征</dt><dd>亮蓝底色 + 黑色"蛛网"基质</dd>
+      <dt>价格</dt><dd>成品约 <b>$150–525+</b>，原石约 <b>$45 起</b></dd>
+      <dt>鉴伪</dt><dd>产地须限亚利桑那；看"水纹"基质；做比重测试；<b>警惕过度光亮的"完美对称"仿品</b></dd>
+    </dl>
+    <div class="srcs">
+      <a href="https://www.gemexi.com/blog/gemstone-healing/the-ultimate-guide-to-kingman-turquoise">Gemexi</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="name">原住民银匠 <span class="orig">获奖匠人群体</span></p>
+    <p class="pitch">纳瓦霍等部族的传统银作，作品多为独一无二。</p>
+    <p class="compact" style="margin-top:8px">
+      <b>Sylvana &amp; Randy</b>（纳瓦霍 / 梅斯卡莱罗阿帕奇，新墨西哥 Tohajiilee，以厚重实心作品闻名）·
+      <b>Tommy Jackson</b> · <b>Arland Ben</b> · <b>Calvin &amp; Terry Martinez</b> ·
+      <b>Sammie Kescoli Begay</b> · <b>Ned Nez</b> · <b>Al Joe</b> · <b>Leo Yazzie</b>
+    </p>
+    <dl style="margin-top:10px">
+      <dt>工艺看点</dt><dd>大量<b>铜银混用</b>，带来区别于全银的暖调光泽</dd>
+    </dl>
+    <div class="srcs">
+      <a href="https://www.turquoisedirect.com/">Turquoise Direct</a>
+      <a href="https://lefkarasilver.com/turquoise-jewelry/">Lefkara Silver</a>
+    </div>
+  </div>
+
+  <div class="colophon">
+    品牌档案 · 静态参考页，不随日报每日更新<br>
+    最后整理 2026-08-18 · 共 30 个品牌 / 匠人<br>
+    数字与事实见各条出处链接；私人公司营收多为第三方估算，非审计数据
+  </div>
+
+</div>
+</body>
+</html>
