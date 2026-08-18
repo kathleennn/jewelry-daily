@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>品牌拆解 · 珠宝日报</title>
+<meta name="description" content="从定制到品牌：珠宝品牌是怎么做起来的，按机制拆解。">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="品牌拆解">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%92%8E</text></svg>">
+<style>
+  :root{
+    --ground:#F6F7F9; --surface:#FFFFFF; --ink:#14181F; --muted:#5F6B7A;
+    --faint:#8A96A5; --hairline:#E3E6EB; --accent:#0B8C86; --accent-soft:#E2F1F0;
+    --gold:#B4841C; --blue:#4A6FA5; --violet:#6E5A9E; --rose:#A63D5B;
+    --warn:#B4442F;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --ground:#0E1216; --surface:#151A20; --ink:#E8ECF1; --muted:#93A0B0;
+      --faint:#6D7A8A; --hairline:#242B34; --accent:#3FD0C4; --accent-soft:#133039;
+      --gold:#E0AE4A; --blue:#7FA6DC; --violet:#A794D6; --rose:#E0788F;
+      --warn:#F08A72;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#0E1216; --surface:#151A20; --ink:#E8ECF1; --muted:#93A0B0;
+    --faint:#6D7A8A; --hairline:#242B34; --accent:#3FD0C4; --accent-soft:#133039;
+    --gold:#E0AE4A; --blue:#7FA6DC; --violet:#A794D6; --rose:#E0788F;
+    --warn:#F08A72;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--ground); color:var(--ink); line-height:1.68;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB",sans-serif;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:0 18px 64px}
+
+  .tabs{
+    position:sticky;top:0;z-index:30;background:var(--ground);
+    border-bottom:1px solid var(--hairline);display:flex;gap:2px;
+    margin:0 -18px 4px;padding:0 18px;
+  }
+  .tabs a{
+    flex:1;text-align:center;padding:13px 4px 11px;font-size:13.5px;font-weight:600;
+    color:var(--faint);text-decoration:none;border-bottom:2px solid transparent;
+    white-space:nowrap;
+  }
+  .tabs a[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
+
+  .masthead{padding:26px 0 4px}
+  .kicker{
+    font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--accent);font-weight:600;margin-bottom:7px;
+  }
+  h1{font-size:29px;font-weight:800;margin:0 0 10px;letter-spacing:-.01em}
+  .standfirst{font-size:14.5px;color:var(--muted);margin:0}
+
+  .thesis{
+    background:var(--surface);border:1px solid var(--accent);border-radius:12px;
+    padding:18px;margin:24px 0 8px;
+  }
+  .thesis .lbl{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--accent);font-weight:700;margin-bottom:9px;
+  }
+  .thesis p{margin:0 0 10px;font-size:15px}
+  .thesis p:last-child{margin-bottom:0}
+  .thesis b{color:var(--accent)}
+
+  .toc{display:flex;flex-wrap:wrap;gap:7px;margin:22px 0 6px}
+  .toc a{
+    font-size:12.5px;padding:5px 11px;border:1px solid var(--hairline);
+    border-radius:999px;color:var(--muted);text-decoration:none;background:var(--surface);
+  }
+
+  .path{margin-top:38px;scroll-margin-top:58px}
+  .path-num{
+    font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--tone,var(--accent));
+    font-weight:700;margin-bottom:5px;
+  }
+  .path h2{font-size:19px;font-weight:800;margin:0 0 8px;line-height:1.35}
+  .mech{
+    font-size:14.5px;color:var(--muted);margin:0 0 16px;padding-left:12px;
+    border-left:3px solid var(--tone,var(--accent));
+  }
+
+  .ev{
+    background:var(--surface);border:1px solid var(--hairline);border-radius:11px;
+    padding:14px 15px;margin-bottom:12px;
+  }
+  .ev-who{font-size:14.5px;font-weight:700;margin:0 0 6px}
+  .ev-who .where{font-weight:400;font-size:12.5px;color:var(--faint)}
+  .ev p{margin:0 0 8px;font-size:13.8px}
+  .ev p:last-child{margin-bottom:0}
+  blockquote{
+    margin:10px 0;padding:10px 13px;background:var(--accent-soft);border-radius:8px;
+    font-size:14px;color:var(--ink);font-style:normal;
+  }
+  blockquote b{color:var(--accent)}
+
+  .srcs{margin-top:9px;display:flex;flex-wrap:wrap;gap:5px}
+  .srcs a{
+    font-family:var(--mono);font-size:10.5px;color:var(--accent);text-decoration:none;
+    background:var(--accent-soft);border-radius:5px;padding:2px 7px;
+  }
+  .srcs a::before{content:"↗ "}
+
+  .doit{
+    background:var(--accent-soft);border-radius:10px;padding:13px 15px;margin-top:14px;
+  }
+  .doit .lbl{
+    font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--accent);font-weight:700;margin-bottom:7px;
+  }
+  .doit ul{margin:0;padding-left:17px;font-size:13.8px}
+  .doit li{margin-bottom:5px}
+  .doit li:last-child{margin-bottom:0}
+  .doit b{font-weight:650}
+
+  .luck{
+    margin-top:40px;background:var(--surface);border:1px solid var(--hairline);
+    border-left:3px solid var(--warn);border-radius:11px;padding:16px 17px;
+  }
+  .luck h2{font-size:17px;font-weight:800;margin:0 0 10px;color:var(--warn)}
+  .luck p{margin:0 0 10px;font-size:14px}
+  .luck p:last-child{margin-bottom:0}
+  .luck b{font-weight:700}
+
+  table{
+    width:100%;border-collapse:collapse;font-size:13.2px;margin:12px 0 0;
+    display:block;overflow-x:auto;white-space:nowrap;
+  }
+  th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--hairline)}
+  th{font-size:11px;color:var(--faint);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+  td b{font-weight:650}
+
+  .entries{margin-top:38px}
+  .entries h2{font-size:19px;font-weight:800;margin:0 0 8px}
+  .entry{
+    background:var(--surface);border:1px solid var(--hairline);border-radius:10px;
+    padding:12px 14px;margin-bottom:9px;font-size:13.8px;
+  }
+  .entry .n{font-weight:700;display:block;margin-bottom:3px}
+  .entry .d{color:var(--muted)}
+
+  .colophon{
+    margin-top:46px;padding-top:18px;border-top:1px solid var(--hairline);
+    font-family:var(--mono);font-size:11.5px;color:var(--faint);line-height:1.8;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <nav class="tabs">
+    <a href="./">📰 日报</a>
+    <a href="./brands.html">💎 品牌档案</a>
+    <a href="./playbook.html" aria-current="page">🔧 品牌拆解</a>
+  </nav>
+
+  <header class="masthead">
+    <div class="kicker">Playbook</div>
+    <h1>从定制到品牌</h1>
+    <p class="standfirst">这些珠宝品牌是怎么做起来的——按<strong>机制</strong>拆，不按品牌排。同一家可能出现在好几条路径里，因为要学的是做法，不是名字。</p>
+  </header>
+
+  <div class="thesis">
+    <div class="lbl">先说最关键的一条</div>
+    <p>定制和品牌的根本差别，是<b>可复述性</b>。</p>
+    <p>定制模式里每件都不一样，客户记住的是"<b>那个师傅手艺好</b>"——口碑锁死在个人身上，没法脱离你被传播、被搜索、被推荐给第三个人。</p>
+    <p>品牌需要一个<b>能被反复看到、且能被别人复述出去</b>的东西。下面五条路径，本质都在解这一个问题。</p>
+  </div>
+
+  <div class="toc">
+    <a href="#p1">① 可重复的符号</a>
+    <a href="#p2">② 给稀缺定个数字</a>
+    <a href="#p3">③ 借信誉杠杆</a>
+    <a href="#p4">④ 材质即叙事</a>
+    <a href="#p5">⑤ 补齐商业侧</a>
+    <a href="#luck">运气 vs 方法</a>
+    <a href="#entries">国内可报入口</a>
+  </div>
+
+  <!-- ① -->
+  <section class="path" id="p1" style="--tone:var(--gold)">
+    <div class="path-num">路径 01</div>
+    <h2>找到手艺里那个可以重复的部分</h2>
+    <p class="mech">手艺人做的是"每件都不同"，品牌需要"有一样东西反复出现"。不是放弃手艺，是从手艺里提炼出一个可被识别、可被复述、可被延展成产品线的符号。</p>
+
+    <div class="ev">
+      <p class="ev-who">David Yurman <span class="where">1980 年创立 · 纽约</span></p>
+      <p>他 15 岁跟雕塑家 Ernesto Gonzalez 学焊接，<b>雕塑出身而非珠宝科班</b>，早年做的是一件件不重样的东西——起点和大多数手艺人一样。</p>
+      <p>转折点是 1970 年代末在 Tribeca 工作室，他把 50 英尺钢丝拧成第一只 Cable 手镯送给妻子 Sybil，1983 年正式推出。</p>
+      <blockquote>品牌自己把 Cable 称作"<b>贯穿我们所有设计的那条河</b>"。</blockquote>
+      <p>四十年过去，这一个符号撑起了约 50 家自营店和全球 300 多个授权批发点。</p>
+      <div class="srcs">
+        <a href="https://www.1stdibs.com/introspective-magazine/david-yurman/">1stDibs</a>
+        <a href="https://www.davidyurman.com/world-of-yurman/stories/heritage/making-of-sculpted-cable-collection.html">官网 · Cable 源起</a>
+        <a href="https://www.phaidon.com/en-us/blogs/stories/the-story-behind-david-yurmans-cable-bracelet">Phaidon</a>
+      </div>
+    </div>
+
+    <div class="doit">
+      <div class="lbl">对你意味着什么</div>
+      <ul>
+        <li>翻一遍你过去两年做过的定制件，找<b>反复出现的手法</b>——某种镶嵌方式、某个弧度、某种配石逻辑。它可能已经存在了，只是你没给它命名</li>
+        <li>符号不必复杂。Cable 本质就是"拧起来的钢丝"</li>
+        <li>命名它，然后<b>在每一件作品里都放一点</b>。这是把定制经验转成品牌资产成本最低的一步</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ② -->
+  <section class="path" id="p2" style="--tone:var(--rose)">
+    <div class="path-num">路径 02</div>
+    <h2>把产能低说成"我不做多"，而不是"我做不快"</h2>
+    <p class="mech">小工作室的产能天然有限。同一个事实，不讲出来是短板，主动定个数字讲出来就是主张——定价权、话题性、收藏属性都跟着来。</p>
+
+    <div class="ev">
+      <p class="ev-who">Kindred Lubeck <span class="where">品牌 Artifex · 纽约单人工作室</span></p>
+      <p>金匠 + 手工雕刻师 + 古董珠宝收藏者。佛州长大，父亲 Jay Lubeck 是当地金匠；她 24 岁去父亲店里兼职，疫情期间正式学金工，从银做起再转金，2024 年 6 月搬到纽约开自己的工作室。</p>
+      <blockquote>"<b>量产完全违背品牌内核</b>" —— 计划每季度只做约 <b>25 枚</b>戒指。</blockquote>
+      <p>一年 100 枚。这个数字一说出口，稀缺就从"产能不足"变成了"刻意为之"。</p>
+      <div class="srcs">
+        <a href="https://www.distractify.com/p/kindred-lubeck-artifex-fine-jewelry-designer">Distractify</a>
+        <a href="https://kindredlubeckfinejewelry.com/">官网</a>
+      </div>
+    </div>
+
+    <div class="doit">
+      <div class="lbl">对你意味着什么</div>
+      <ul>
+        <li>你一年实际能做多少件？<b>把这个数字算出来并公开讲</b>——这是零成本、今天就能做的动作</li>
+        <li>配套动作：编号、作品档案、可追溯的制作记录。让"少"变得可验证</li>
+        <li>注意前提：稀缺叙事要<b>作品本身撑得住</b>，否则只是给高价找借口</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ③ -->
+  <section class="path" id="p3" style="--tone:var(--blue)">
+    <div class="path-num">路径 03 · 最可复制</div>
+    <h2>用别人的信誉给自己背书</h2>
+    <p class="mech">奖项、孵化计划、拍卖行合作，本质都是信誉杠杆——评委看的是作品，不是你的规模、渠道或年营收。这对无名的小工作室极其友好，而且有明确的报名入口。</p>
+
+    <div class="ev">
+      <p class="ev-who">这一条上，几乎所有人都在用</p>
+      <table>
+        <thead><tr><th>品牌</th><th>借的势</th></tr></thead>
+        <tbody>
+          <tr><td><b>Kindred Lubeck</b></td><td>苏富比 Gem Drop 专场，三枚独一无二金戒</td></tr>
+          <tr><td><b>Borland 宝蓝</b></td><td>Kering Ventures 领投 1 亿元 A 轮</td></tr>
+          <tr><td><b>Longhong Ziwei</b></td><td>Kering CRAFT 首批驻留，全球仅 3 位珠宝设计师</td></tr>
+          <tr><td><b>Johnny Yu 于庚艺</b></td><td>VOGUE China Fashion Fund 2025 珠宝组冠军</td></tr>
+          <tr><td><b>Pen Mané</b></td><td>COUTURE 2026 最佳创新 + 编辑之选双料</td></tr>
+          <tr><td><b>Zahn-Z</b></td><td>COUTURE 获奖 + David Yurman 导师计划决赛</td></tr>
+          <tr><td><b>Uniform Object</b></td><td>COUTURE 2026 最佳新娘珠宝</td></tr>
+          <tr><td><b>Austy Lee 李尚锐</b></td><td>COUTURE 2026 高定组季军</td></tr>
+        </tbody>
+      </table>
+      <div class="srcs">
+        <a href="https://www.jckonline.com/editorial-article/artifex-kindred-lubeck-sothebys/">JCK · 苏富比</a>
+        <a href="https://wwd.com/accessories-news/jewelry/borland-chinese-gold-jewerly-kering-1238526606/">WWD · Borland</a>
+        <a href="https://www.jckonline.com/editorial-article/kering-jewelry-designers-craft/">JCK · Kering CRAFT</a>
+        <a href="https://instoremag.com/couture-2026-design-awards-names-winners-across-12-categories-honors-edelstein-and-mohr/">InStore · COUTURE</a>
+      </div>
+    </div>
+
+    <div class="doit">
+      <div class="lbl">对你意味着什么</div>
+      <ul>
+        <li>这是<b>唯一一条不靠资源、不靠运气、有明确报名入口</b>的路径</li>
+        <li>获奖之后真正值钱的不是奖杯，是<b>行业媒体会因此报道你</b>——National Jeweler、JCK、WWD 的报道才是可信度的来源</li>
+        <li>国内可报的入口见页面底部</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ④ -->
+  <section class="path" id="p4" style="--tone:var(--violet)">
+    <div class="path-num">路径 04 · 跟你品类最贴</div>
+    <h2>卖的不是首饰，是"这颗石头的来历"</h2>
+    <p class="mech">材质本身就能成为品牌资产——产地、切工师、工艺传承、证书。这条对彩色宝石、绿松石这类"每颗都不同"的品类天然友好，因为它把<b>无法标准化</b>这个劣势，直接翻成了<b>每颗都值得单独讲</b>的优势。</p>
+
+    <div class="ev">
+      <p class="ev-who">Irodori Stone <span class="where">彩 · 日本</span></p>
+      <p>买手型品牌，主打<b>大师切工的独一无二单石</b>——大量采用 John Dyer、Munsteiner 等名家切工，这在日本彩宝圈是硬通货。品类含蓝宝、红宝、祖母绿、坦桑石、彩钻，以及蓝方石这类小众品种。</p>
+      <p>每颗逐一标注克拉、切工、证书。价格带 ¥19,000–230,000 日元（约人民币 1,200–7,500），<b>并不贵</b>——贵的不是石头，是叙事密度。</p>
+      <blockquote>品牌主张是"<b>有意识地挑选</b>"而非堆库存，选石标准是能否打动人心。</blockquote>
+      <div class="srcs">
+        <a href="https://irodoristone.com/">官网</a>
+        <a href="https://www.instagram.com/irodoristone_jewelry/">Instagram</a>
+      </div>
+    </div>
+
+    <div class="ev">
+      <p class="ev-who">Borland 宝蓝 <span class="where">杭州</span></p>
+      <p>同一逻辑的国内版：把<b>非遗花丝镶嵌</b>做成护城河，杭州工坊 200 名工匠手作。2025 年 12 月完成 1 亿元 A 轮，Kering Ventures 领投。</p>
+      <p>工艺本身既是产品差异，也是资本故事。</p>
+      <div class="srcs"><a href="https://wwd.com/accessories-news/jewelry/borland-chinese-gold-jewerly-kering-1238526606/">WWD</a></div>
+    </div>
+
+    <div class="ev">
+      <p class="ev-who">绿松石 · 美国西南部原住民银匠体系 <span class="where">现成的深水区</span></p>
+      <p>Kingman 矿由 Colbaugh 家族运营，是<b>美国现存最后一座商业开采的绿松石矿</b>；特征是亮蓝底 + 黑色蛛网基质。鉴伪要点包括产地限定、"水纹"基质、比重测试，以及警惕过度光亮的"完美对称"仿品。</p>
+      <p>纳瓦霍等部族银匠大量<b>铜银混用</b>，形成区别于全银的暖调光泽。这套叙事在国内几乎没人讲透。</p>
+      <div class="srcs"><a href="https://www.gemexi.com/blog/gemstone-healing/the-ultimate-guide-to-kingman-turquoise">Gemexi</a></div>
+    </div>
+
+    <div class="doit">
+      <div class="lbl">对你意味着什么</div>
+      <ul>
+        <li>你手上每颗石头都是内容素材：<b>产地、切工、证书、谁切的、为什么选它</b></li>
+        <li>Irodori Stone 证明了这条<b>不需要高客单</b>就能成立——人民币几千块也能做出收藏感</li>
+        <li>绿松石的产地与真伪叙事是国内空白，你已经有品类基础，这是最容易建立专业形象的切口</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ⑤ -->
+  <section class="path" id="p5" style="--tone:var(--accent)">
+    <div class="path-num">路径 05</div>
+    <h2>设计和生意是两种能力，几乎没人两样都强</h2>
+    <p class="mech">查下来一个明显规律：这批品牌<b>几乎没有一个是单打独斗做成的</b>。手艺解决"做什么"，另一个人解决供应链、定价、渠道和资本。</p>
+
+    <div class="ev">
+      <p class="ev-who">Jessica McCormack <span class="where">伦敦梅菲尔</span></p>
+      <p>新西兰人，拍卖师之女，25 岁赴伦敦进苏富比实习——在那里认识了 <b>Michael Rosenfeld，第三代钻石商</b>，后来成为她的生意合伙人。</p>
+      <p>2008 年从 Clerkenwell 一间小工作室起家，<b>五年后</b>才拿下梅菲尔 Carlos Place 7 号那栋六层联排别墅。</p>
+      <p>现在：2024 年营收 £3,600 万（2023 为 £2,800 万），2025 Q1 订单同比 +近 90%，已募 $3,060 万（阿涅利家族 / Lingotto 入股），约 116 人，2025 年开出纽约麦迪逊大道首店。</p>
+      <div class="srcs">
+        <a href="https://wwd.com/accessories-news/jewelry/jeweler-jessica-mccormack-investment-agnelli-fund-sales-soar-1236723667/">WWD</a>
+        <a href="https://luxurylondon.co.uk/style/watches-and-jewellery/jewellery/jessica-mccormack-interview/">Luxury London</a>
+        <a href="https://rapaport.com/magazine-article/from-london-to-new-york-jessica-mccormacks-next-big-move/">Rapaport</a>
+      </div>
+    </div>
+
+    <div class="ev">
+      <p class="ev-who">其余两例</p>
+      <p><b>David Yurman + Sybil</b>：夫妻共同创立，Sybil 一直是品牌的另一半，不是配角。</p>
+      <p><b>Kindred Lubeck + 父亲 Jay Lubeck</b>：手艺的来源和早期依托。</p>
+    </div>
+
+    <div class="doit">
+      <div class="lbl">对你意味着什么</div>
+      <ul>
+        <li>诚实评估：你更强的是<b>手艺/审美</b>还是<b>生意/渠道</b>？弱的那侧找人补，别硬扛</li>
+        <li>Jessica McCormack 的合伙人是<b>钻石商</b>——供应链侧的人。做彩宝，稳定的好货源本身就是壁垒</li>
+        <li>时间尺度参考：她从小工作室到梅菲尔旗舰用了<b>五年</b>。这不是速成的事</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 运气 -->
+  <section class="luck" id="luck">
+    <h2>⚠️ 这几条是运气，别当方法论学</h2>
+    <p><b>Kindred Lubeck 的跃迁靠的是 Taylor Swift。</b>2025 年 8 月，她设计的戒指出现在 Taylor Swift 与 Travis Kelce 的订婚上。这是纯粹的运气，学不来。</p>
+    <p>但<b>值得学的是她接住的方式</b>——事件之后她立刻推出 Artifex Bridal 婚戒线，把一次性曝光转成了可持续产品线。大多数人遇到这种流量接不住，因为<b>手里没有能立刻承接的东西</b>。所以真正的功课是：在运气来之前，先把承接的产品线准备好。</p>
+    <p><b>Jessica McCormack 的起点也不普通。</b>父亲是拍卖师，她进过苏富比，合伙人是第三代钻石商——这个牌面大多数人没有。可复制的部分是她 2008 年确实从一间小工作室起步，以及"让钻石能配牛仔 T 恤"这个<b>清晰到能一句话说完的定位</b>。</p>
+    <p>看这类案例时，永远要先问一句：<b>这一步是机制，还是运气？</b></p>
+  </section>
+
+  <!-- 入口 -->
+  <section class="entries" id="entries">
+    <h2>国内可报的入口</h2>
+    <p class="standfirst" style="margin-bottom:14px">路径 03 的具体落点。这几个是查证下来国内相对可信、非付费排位的渠道。</p>
+
+    <div class="entry">
+      <span class="n">VOGUE China Fashion Fund</span>
+      <span class="d"><b>设有独立珠宝组</b>，是国内最靠谱的新锐设计师风向标之一。2025 年珠宝组冠军是 Johnny Yu 于庚艺；第四届已于 2026 年 4 月启动。</span>
+      <div class="srcs"><a href="https://finance.sina.com.cn/roll/2026-04-03/doc-inhteyif8874650.shtml">新浪财经</a><a href="https://www.chinadaily.com.cn/a/202604/03/WS69cf5a06a310d6866eb41a2e.html">China Daily</a></div>
+    </div>
+
+    <div class="entry">
+      <span class="n">中国国际珠宝展 · GAC 独立首饰设计师联展</span>
+      <span class="d">中宝协主办的北京国际珠宝展下设单元，专门做原创设计力量的集中展示。展会一年两次（3 月国家会议中心 / 10 月顺义新馆）。</span>
+      <div class="srcs"><a href="https://news.bjd.com.cn/2026/01/21/11537637.shtml">京报网</a><a href="https://www.jewellery.org.cn/jewelleryorgwebsite/sub/element_detail_index_new?label_id=65">中宝协</a></div>
+    </div>
+
+    <div class="entry">
+      <span class="n">Kering CRAFT</span>
+      <span class="d">开云集团 × 上海时装周的中国设计师创意驻留计划，扶持有文化根性的品牌。首批全球仅 3 位珠宝设计师入选。</span>
+      <div class="srcs"><a href="https://www.jckonline.com/editorial-article/kering-jewelry-designers-craft/">JCK</a><a href="https://fashionunited.uk/news/fashion/kering-craft-discovering-chinas-new-creative-guard/2026033087155">FashionUnited</a></div>
+    </div>
+
+    <div class="entry">
+      <span class="n">COUTURE Design Awards</span>
+      <span class="d">国际赛道，含高级定制、彩色宝石、新娘珠宝等 12 个类别。华人设计师 Austy Lee 曾获高定组季军，说明这条路对华人是开放的。</span>
+      <div class="srcs"><a href="https://instoremag.com/couture-2026-design-awards-names-winners-across-12-categories-honors-edelstein-and-mohr/">InStore</a></div>
+    </div>
+
+    <div class="entry">
+      <span class="n">芭莎珠宝「年度东方神韵高级珠宝设计大奖」</span>
+      <span class="d">国内媒体主办的设计奖项。<b>注意：报名入口和当届信息需自行核实</b>——我尚未找到可靠的官方报名页面，中文搜索里同名的软文很多。</span>
+    </div>
+  </section>
+
+  <div class="colophon">
+    品牌拆解 · 静态参考页，不随日报每日更新<br>
+    最后整理 2026-08-18 · 5 条路径 / 8 个案例 / 5 个报名入口<br>
+    发现新案例可随时增补；事实与数字见各条出处链接
+  </div>
+
+</div>
+</body>
+</html>
