@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<title>珠宝日报 · 2026-08-18</title>
 <meta name="description" content="每日珠宝行业简报：金价、钻石与彩宝行情、流行趋势、社媒热点、商家与独立设计师动态。">
-<meta property="og:title" content="珠宝日报">
+<meta property="og:title" content="珠宝日报 · 2026-08-18">
 <meta property="og:description" content="每日珠宝行业简报 · 价格 / 趋势 / 社媒 / 商家 / 独立设计师">
 <meta property="og:type" content="article">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,7 +14,6 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%92%8E</text></svg>">
 </head>
 <body>
-<title>珠宝日报</title>
 
 <style>
   :root {
@@ -36,7 +36,7 @@
   }
 
   @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme="light"]) {
       --ground: #0E1216;
       --surface: #151A20;
       --ink: #E8ECF1;
@@ -275,18 +275,83 @@
     font-size: 14px;
   }
 
+  .unit { color: var(--faint); font-size: 11px; font-weight: 400; margin-left: 2px; }
+
   .up { color: #1B7F4B; }
   .down { color: #B4442F; }
 
   @media (prefers-color-scheme: dark) {
-    .up { color: #4FC98A; }
-    .down { color: #F08A72; }
+    :root:not([data-theme="light"]) .up { color: #4FC98A; }
+    :root:not([data-theme="light"]) .down { color: #F08A72; }
   }
 
   :root[data-theme="dark"] .up { color: #4FC98A; }
   :root[data-theme="dark"] .down { color: #F08A72; }
   :root[data-theme="light"] .up { color: #1B7F4B; }
   :root[data-theme="light"] .down { color: #B4442F; }
+
+  .badge {
+    display: inline-block;
+    font-size: 10.5px;
+    font-family: var(--mono);
+    letter-spacing: .02em;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    vertical-align: 1px;
+    margin-left: 6px;
+    white-space: nowrap;
+  }
+
+  .badge.warn { background: rgba(180,68,47,.12); color: #B4442F; }
+  :root[data-theme="dark"] .badge.warn,
+  @media (prefers-color-scheme: dark) { .badge.warn { color: #F08A72; background: rgba(240,138,114,.14); } }
+
+  /* ---------- sub-labels for pricing tiers ---------- */
+
+  .tier {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin: 14px 0 8px;
+  }
+
+  .tier:first-of-type { margin-top: 2px; }
+
+  /* ---------- chart readout box ---------- */
+
+  .readout {
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .readout b { color: var(--ink); }
+
+  .chart-card {
+    padding: 16px 16px 14px;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 10px;
+    margin-bottom: 24px;
+  }
+
+  .chart-card h3 {
+    font-size: 13px;
+    font-family: var(--mono);
+    letter-spacing: .06em;
+    color: var(--muted);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
 
   /* ---------- bullets ---------- */
 
@@ -350,21 +415,6 @@
 
   .d-desc { font-size: 14.5px; color: var(--muted); line-height: 1.6; }
 
-  .d-news { font-size: 14.5px; }
-
-  .badge {
-    display: inline-block;
-    font-size: 11px;
-    font-family: var(--mono);
-    letter-spacing: .04em;
-    padding: 1px 7px;
-    border-radius: 4px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    vertical-align: 2px;
-    margin-left: 6px;
-  }
-
   /* ---------- callout ---------- */
 
   .callout {
@@ -380,10 +430,38 @@
 
   .callout b { color: var(--ink); font-weight: 650; }
 
+  /* ---------- sources details ---------- */
+
+  details.sources {
+    margin-top: 40px;
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    padding: 4px 16px;
+    background: var(--surface);
+  }
+
+  details.sources summary {
+    cursor: pointer;
+    padding: 12px 0;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: .04em;
+    color: var(--muted);
+  }
+
+  details.sources .src-list {
+    padding: 4px 0 16px;
+    font-size: 12.5px;
+    line-height: 2;
+    color: var(--muted);
+  }
+
+  details.sources .src-list a { color: var(--accent); }
+
   /* ---------- colophon ---------- */
 
   .colophon {
-    margin-top: 56px;
+    margin-top: 32px;
     padding-top: 20px;
     border-top: 1px solid var(--hairline);
     font-size: 12.5px;
@@ -409,10 +487,10 @@
   <header class="masthead">
     <div class="kicker">Daily Jewelry Brief</div>
     <h1>珠宝日报</h1>
-    <div class="dateline">2026-08-13 · 周四 · 08:00 更新</div>
+    <div class="dateline">2026-08-18 · 周二 · 08:00 更新 · USD/CNY 6.7420</div>
     <div class="lede">
       <span class="lede-label">今日一句话</span>
-      金价高位 → <strong>银饰和轻克重黄金</strong>是流量最大的内容池；彩宝要押"无烧 + 产地证书"的稀缺叙事，普货讲不动了；钻石刚出现 <strong>17 个月来第一个止跌信号</strong>，"钻石是不是要涨了"这个选题现在做正当时。
+      两年涨幅银(<strong>+100%</strong>) &gt; 铂(+78%) &gt; 金(+63%)，银饰内容红利还没讲透；国内足金零售溢价稳定在<strong>+39%</strong>左右，铂金饰品溢价却常年翻倍以上——同样一克预算，铂金里买到的金属含量少得多，这是现成的选品/内容钩子；钻石 RAPI 结束 <strong>13 个月连跌</strong>，但更好讲的数字是「美国订婚戒指 61% 已是培育钻」。
     </div>
   </header>
 
@@ -429,55 +507,107 @@
   <section id="s1">
     <div class="sec-head"><span class="sec-num">01</span><h2>价格行情</h2></div>
 
+    <div class="chart-card">
+      <h3>近两年走势 · 指数化对比</h3>
+      <svg viewBox="0 0 640 260" width="100%" role="img" aria-label="近两年黄金、铂金、白银价格指数化走势" style="display:block;max-width:100%;height:auto;font-family:inherit"><text x="2" y="125.0" font-size="9" fill="var(--faint,#8A96A5)" transform="rotate(-90 2 125.0)" text-anchor="middle">指数（起点=100）</text><line x1="46.0" y1="234.0" x2="632.0" y2="234.0" stroke="var(--hairline,#E3E6EB)" stroke-width="1"/><text x="41.0" y="237.0" text-anchor="end" font-size="9" fill="var(--faint,#8A96A5)" style="font-variant-numeric:tabular-nums">82</text><line x1="46.0" y1="179.5" x2="632.0" y2="179.5" stroke="var(--hairline,#E3E6EB)" stroke-width="1"/><text x="41.0" y="182.5" text-anchor="end" font-size="9" fill="var(--faint,#8A96A5)" style="font-variant-numeric:tabular-nums">125</text><line x1="46.0" y1="125.0" x2="632.0" y2="125.0" stroke="var(--hairline,#E3E6EB)" stroke-width="1"/><text x="41.0" y="128.0" text-anchor="end" font-size="9" fill="var(--faint,#8A96A5)" style="font-variant-numeric:tabular-nums">167</text><line x1="46.0" y1="70.5" x2="632.0" y2="70.5" stroke="var(--hairline,#E3E6EB)" stroke-width="1"/><text x="41.0" y="73.5" text-anchor="end" font-size="9" fill="var(--faint,#8A96A5)" style="font-variant-numeric:tabular-nums">209</text><line x1="46.0" y1="16.0" x2="632.0" y2="16.0" stroke="var(--hairline,#E3E6EB)" stroke-width="1"/><text x="41.0" y="19.0" text-anchor="end" font-size="9" fill="var(--faint,#8A96A5)" style="font-variant-numeric:tabular-nums">251</text><text x="46.0" y="252.0" text-anchor="middle" font-size="9" fill="var(--faint,#8A96A5)">2024</text><text x="107.7" y="252.0" text-anchor="middle" font-size="9" fill="var(--faint,#8A96A5)">2025</text><text x="446.9" y="252.0" text-anchor="middle" font-size="9" fill="var(--faint,#8A96A5)">2026</text><path d="M46.0 211.2 L76.8 215.0 L107.7 207.7 L138.5 206.6 L169.4 193.1 L200.2 184.5 L231.1 185.3 L261.9 185.1 L292.7 176.6 L323.6 159.3 L354.4 152.6 L385.3 141.5 L416.1 136.5 L446.9 118.2 L477.8 122.9 L508.6 125.4 L539.5 150.7 L570.3 149.5 L601.2 133.9 L632.0 130.5" fill="none" stroke="var(--c-gold, #B4841C)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="632.0" cy="130.5" r="3" fill="var(--c-gold, #B4841C)"/><path d="M46.0 211.2 L76.8 216.7 L107.7 205.8 L138.5 218.9 L169.4 208.8 L200.2 214.8 L231.1 203.4 L261.9 172.9 L292.7 162.6 L323.6 134.1 L354.4 136.0 L385.3 122.0 L416.1 75.6 L446.9 66.8 L477.8 82.9 L508.6 90.2 L539.5 138.6 L570.3 125.6 L601.2 112.6 L632.0 111.0" fill="none" stroke="var(--c-diamond, #4A6FA5)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="632.0" cy="111.0" r="3" fill="var(--c-diamond, #4A6FA5)"/><path d="M46.0 211.2 L76.8 219.0 L107.7 213.2 L138.5 216.8 L169.4 204.0 L200.2 211.7 L231.1 210.2 L261.9 195.8 L292.7 181.4 L323.6 157.5 L354.4 150.6 L385.3 117.2 L416.1 63.2 L446.9 31.0 L477.8 49.8 L508.6 41.6 L539.5 105.3 L570.3 112.7 L601.2 83.5 L632.0 82.3" fill="none" stroke="var(--c-stone, #A63D5B)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="632.0" cy="82.3" r="3" fill="var(--c-stone, #A63D5B)"/></svg>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px"><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:10px;height:2px;background:var(--c-gold);display:inline-block"></span>黄金 <b style="font-variant-numeric:tabular-nums">+63%</b></span><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:10px;height:2px;background:var(--c-diamond);display:inline-block"></span>铂金 <b style="font-variant-numeric:tabular-nums">+78%</b></span><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:10px;height:2px;background:var(--c-stone);display:inline-block"></span>白银 <b style="font-variant-numeric:tabular-nums">+100%</b></span></div>
+      <div class="readout">
+        <b>纵轴读法：</b>刻度不是价格，是相对两年前（2024-10）的倍数×100；100 = 和两年前一样贵，160 = 涨到 1.6 倍，198 ≈ 翻倍。没画绝对价格，是因为银现价约 ¥14/克、金现价约 ¥965/克，同轴会把银压成贴地直线。
+      </div>
+    </div>
+
     <div class="block" style="--tone: var(--c-gold);">
       <div class="block-head">
-        <span class="dot"></span><h3>黄金</h3><span class="tag">加速上行</span>
+        <span class="dot"></span><h3>足金</h3><span class="tag">两年 +63%</span>
       </div>
+      <div class="tier">现货 · 可比口径</div>
       <ul class="quotes">
-        <li><span class="q-label">伦敦现货 · 8/7 收盘</span><span class="q-lead"></span><span class="q-val">$4,341.91/oz</span></li>
-        <li><span class="q-label">8 月上旬高点</span><span class="q-lead"></span><span class="q-val up">$4,400+</span></li>
-        <li><span class="q-label">周大福金饰 · 8/8</span><span class="q-lead"></span><span class="q-val">¥1,308/g</span></li>
-        <li><span class="q-label">周生生金饰 · 8/8</span><span class="q-lead"></span><span class="q-val">¥1,315/g</span></li>
-        <li><span class="q-label">金条区间 · 8/6</span><span class="q-lead"></span><span class="q-val">¥1,055–1,096/g</span></li>
+        <li><span class="q-label">国际现货 · 8/18 收盘</span><span class="q-lead"></span><span class="q-val">$143.1<span class="unit">/g</span></span></li>
+        <li><span class="q-label">↓ 折算 · CNY 6.742</span><span class="q-lead"></span><span class="q-val">¥965.0<span class="unit">/g</span></span></li>
+        <li><span class="q-label">上海金交所 Au9999 · 8/17</span><span class="q-lead"></span><span class="q-val">¥954.0<span class="unit">/g</span><span class="badge">−1.1%</span></span></li>
+      </ul>
+      <div class="tier">品牌零售 · 含工费</div>
+      <ul class="quotes">
+        <li><span class="q-label">周大福 · 8/17</span><span class="q-lead"></span><span class="q-val">¥1,325<span class="unit">/g</span><span class="badge">+38.9%</span></span></li>
+        <li><span class="q-label">周生生 · 8/17</span><span class="q-lead"></span><span class="q-val">¥1,333<span class="unit">/g</span><span class="badge">+39.7%</span></span></li>
+        <li><span class="q-label">老庙黄金 · 8/17</span><span class="q-lead"></span><span class="q-val">¥1,328<span class="unit">/g</span><span class="badge">+39.2%</span></span></li>
       </ul>
       <ul class="notes" style="margin-top:14px">
-        <li>年内单周最大涨幅超 <b>7%</b>，8/6 盘中再破 $4,200、单日涨超 0.6%<a class="src" href="https://finance.sina.com.cn/stock/relnews/hk/2026-08-10/doc-inimvsvm4858628.shtml">新浪财经</a><a class="src" href="https://k.sina.com.cn/article_7857201856_1d45362c001908ihac.html">新浪新闻</a></li>
-        <li>金条最低菜百 ¥1,055、最高老凤祥 ¥1,096；多品牌金饰克价出现<b>单日跳涨超 55 元</b><a class="src" href="https://news.qq.com/rain/a/20260806A02HP600">腾讯新闻</a><a class="src" href="https://www.163.com/dy/article/L3LDI53U0550WHYR.html">网易</a></li>
+        <li>国际现货两年从 $2,738.3 涨到 $4,452.0/oz，涨幅 <b>+63%</b><a class="src" href="https://query1.finance.yahoo.com/v8/finance/chart/GC=F">Yahoo Finance GC=F</a></li>
+        <li>国内 Au9999 基本贴合折算价（-1.1%），品牌零售溢价稳定在 <b>+39%</b> 一线，三大品牌几乎同步<a class="src" href="https://quote.eastmoney.com/globalfuture/AU9999.html?jump_to_web=true">东方财富</a><a class="src" href="https://m.cngold.org/quote/gjs/swhj_zdf.html">金投网</a></li>
       </ul>
     </div>
 
     <div class="block" style="--tone: var(--c-diamond);">
       <div class="block-head">
-        <span class="dot"></span><h3>天然钻石</h3><span class="tag">17 个月来首次止跌</span>
+        <span class="dot"></span><h3>铂金 Pt</h3><span class="tag">两年 +78%</span>
+      </div>
+      <div class="tier">现货 · 可比口径</div>
+      <ul class="quotes">
+        <li><span class="q-label">国际现货 · 8/18 收盘</span><span class="q-lead"></span><span class="q-val">$56.7<span class="unit">/g</span></span></li>
+        <li><span class="q-label">↓ 折算 · CNY 6.742</span><span class="q-lead"></span><span class="q-val">¥381.9<span class="unit">/g</span></span></li>
+        <li><span class="q-label">PT950 金属值（折算×0.95）</span><span class="q-lead"></span><span class="q-val">¥362.8<span class="unit">/g</span></span></li>
+      </ul>
+      <div class="tier">品牌零售 · 含工费</div>
+      <ul class="quotes">
+        <li><span class="q-label">周大福 PT950 · 6/8</span><span class="q-lead"></span><span class="q-val">¥811<span class="unit">/g</span><span class="badge warn">≈+124%</span></span></li>
+      </ul>
+      <ul class="notes" style="margin-top:14px">
+        <li>国际现货两年从 $991.6 涨到 $1,762.2/oz，涨幅 <b>+78%</b>，是三种金属里第二快<a class="src" href="https://query1.finance.yahoo.com/v8/finance/chart/PL=F">Yahoo Finance PL=F</a></li>
+        <li>国内没有铂金现货集中挂牌基准，只能用折算值比对；周大福 PT950 零售价是今日能查到的最新可比数据（2026-06-08 跨店比价），距今折算值溢价约 <b>+124%</b>——<b>注意两者不是同一天的数据，仅供方向参考</b>，但方向明确：铂金饰品的加工/品牌溢价远高于足金的 39%，同样一克预算买到的金属含量少得多<a class="src" href="http://www.southmoney.com/touzilicai/huangjin/202606/65917210.html">南方财富网</a></li>
+      </ul>
+    </div>
+
+    <div class="block" style="--tone: var(--c-stone);">
+      <div class="block-head">
+        <span class="dot"></span><h3>白银 · 925银</h3><span class="tag">两年 +100%</span>
+      </div>
+      <div class="tier">现货 · 可比口径</div>
+      <ul class="quotes">
+        <li><span class="q-label">国际现货 · 8/18 收盘</span><span class="q-lead"></span><span class="q-val">$2.10<span class="unit">/g</span></span></li>
+        <li><span class="q-label">↓ 折算 · CNY 6.742</span><span class="q-lead"></span><span class="q-val">¥14.15<span class="unit">/g</span></span></li>
+        <li><span class="q-label">沪银期货主连 · 8/18</span><span class="q-lead"></span><span class="q-val">¥16.17<span class="unit">/g</span><span class="badge">+14.3%</span></span></li>
+        <li><span class="q-label">925银属金值（沪银×0.925）</span><span class="q-lead"></span><span class="q-val">¥14.96<span class="unit">/g</span></span></li>
+      </ul>
+      <div class="tier">回收价对照</div>
+      <ul class="quotes">
+        <li><span class="q-label">品牌银饰回收价 · 8/17</span><span class="q-lead"></span><span class="q-val down">¥11.5<span class="unit">/g</span></span></li>
+      </ul>
+      <ul class="notes" style="margin-top:14px">
+        <li>国际现货两年从 $32.65 涨到 $65.31/oz，<b>涨幅 +100%，三种金属里最猛</b><a class="src" href="https://query1.finance.yahoo.com/v8/finance/chart/SI=F">Yahoo Finance SI=F</a></li>
+        <li>沪银期货主连比国际折算价高约 14%（期货非严格现货基准，仅供参考）；品牌银饰回收价 ¥11.5/克明显低于金属值，属正常商家扣点<a class="src" href="https://futures.eastmoney.com/qihuo/ag.html">东方财富期货</a><a class="src" href="https://www.jrjinjia.com/pinpaijinjia/">每日金价</a></li>
+        <li>925 银饰零售多为「一口价」而非按克计价，故与金/铂的按克对比体系不完全可比——今日未查到权威的品牌银饰零售克价数据，暂缺</li>
+      </ul>
+    </div>
+
+    <div class="block" style="--tone: var(--c-diamond);">
+      <div class="block-head">
+        <span class="dot"></span><h3>天然钻石</h3><span class="tag">13 个月来首次止跌</span>
       </div>
       <ul class="quotes">
         <li><span class="q-label">RAPI 0.30ct · 7 月</span><span class="q-lead"></span><span class="q-val up">+1.6%</span></li>
         <li><span class="q-label">RAPI 0.50ct · 7 月</span><span class="q-lead"></span><span class="q-val up">+1.8%</span></li>
         <li><span class="q-label">RAPI 1ct · 7 月</span><span class="q-lead"></span><span class="q-val">持平</span></li>
         <li><span class="q-label">RAPI 3ct · 7 月</span><span class="q-lead"></span><span class="q-val up">+0.2%</span></li>
-        <li><span class="q-label">中国天然钻市场规模</span><span class="q-lead"></span><span class="q-val">¥480 亿</span></li>
       </ul>
       <ul class="notes" style="margin-top:14px">
-        <li>四大规格全部持平或上涨，<b>是 2025 年 3 月以来第一次</b>；1ct 结束连续 13 个月下跌<a class="src" href="https://rapaport.com/news/diamond-prices-see-best-month-since-before-tariffs/">Rapaport</a></li>
-        <li>印度因 IIJS 展会 + 排灯节备货情绪回暖，美国夏季零售保持稳定<a class="src" href="https://rapaport.com/trade/newsletters/the-diamond-pulse-august-2026/">Diamond Pulse</a></li>
-        <li>国内市场规模回升至 480 亿元，但价格指数全年仍呈下行<a class="src" href="https://k.sina.cn/article_7857141524_1d452771401903kb3k.html?from=finance">新浪财经</a></li>
+        <li>四档全部持平或上涨，1ct 结束连续 <b>13 个月下跌</b>，是关税冲击以来最好的单月<a class="src" href="https://rapaport.com/news/diamond-prices-see-best-month-since-before-tariffs/">Rapaport</a></li>
       </ul>
     </div>
 
     <div class="block" style="--tone: var(--c-lab);">
       <div class="block-head">
-        <span class="dot"></span><h3>培育钻</h3><span class="tag">跌势趋缓</span>
+        <span class="dot"></span><h3>培育钻</h3><span class="tag">价差压缩持续</span>
       </div>
       <ul class="quotes">
-        <li><span class="q-label">1ct 圆钻均价</span><span class="q-lead"></span><span class="q-val">$725</span></li>
-        <li><span class="q-label">2ct 圆钻均价</span><span class="q-lead"></span><span class="q-val">$1,700</span></li>
-        <li><span class="q-label">每克拉均价同比</span><span class="q-lead"></span><span class="q-val down">−2.59%</span></li>
-        <li><span class="q-label">美国订婚钻戒 · 销量占比</span><span class="q-lead"></span><span class="q-val">61%</span></li>
-        <li><span class="q-label">美国订婚钻戒 · 金额占比</span><span class="q-lead"></span><span class="q-val">21%</span></li>
+        <li><span class="q-label">1ct 均价 · 5 月</span><span class="q-lead"></span><span class="q-val">$564–650</span></li>
+        <li><span class="q-label">1ct 同比</span><span class="q-lead"></span><span class="q-val down">−31%</span></li>
+        <li><span class="q-label">2ct / 3ct / 5ct 均价</span><span class="q-lead"></span><span class="q-val">$1,265 / $1,865 / $2,588</span></li>
+        <li><span class="q-label">美国订婚戒指 · 数量占比</span><span class="q-lead"></span><span class="q-val">61%</span></li>
       </ul>
       <ul class="notes" style="margin-top:14px">
-        <li>2025 年批发端部分品类曾跌约 <b>26%</b>，2026 年进入相对稳定期<a class="src" href="https://www.dracodiamond.com/blogs/news/lab-diamond-price-trend-report-2020-2026">Draco</a></li>
-        <li>销量 61% vs 金额 21% —— <b>价差压缩极其明显</b>，这是最好用的一组对比数字<a class="src" href="https://www.dracodiamond.com/blogs/news/lab-grown-diamond-statistics-2026">Draco</a></li>
+        <li>1 克拉培育钻均价同比再跌 <b>31%</b>，跌势尚未完全止住<a class="src" href="https://www.dracodiamond.com/blogs/news/lab-diamond-price-trend-report-2020-2026">Draco Diamond</a></li>
+        <li>美国订婚戒指中枢石 <b>61% 已是培育钻</b>（数量占比，较 2020 年增长 239%）；因克拉单价仅为天然钻的一个零头，金额占比远低于这个数字——这组「量涨价跌」的反差是最好讲的内容钩子<a class="src" href="https://www.dracodiamond.com/blogs/news/lab-grown-diamond-statistics-2026">Draco Diamond</a></li>
       </ul>
     </div>
 
@@ -485,31 +615,24 @@
       <div class="block-head">
         <span class="dot"></span><h3>彩色宝石</h3><span class="tag">精品坚挺 · 普货回落</span>
       </div>
-      <ul class="quotes">
-        <li><span class="q-label">祖母绿商业级 · 2024.09</span><span class="q-lead"></span><span class="q-val">$4.47/ct</span></li>
-        <li><span class="q-label">祖母绿商业级 · 2025.05</span><span class="q-lead"></span><span class="q-val">$6.87/ct</span></li>
-        <li><span class="q-label">祖母绿商业级 · 2025.12</span><span class="q-lead"></span><span class="q-val up">$7.46/ct</span></li>
-        <li><span class="q-label">顶级红宝石</span><span class="q-lead"></span><span class="q-val">$1万–100万+/ct</span></li>
-        <li><span class="q-label">中国彩宝市场规模</span><span class="q-lead"></span><span class="q-val down">¥252 亿</span></li>
-      </ul>
-      <ul class="notes" style="margin-top:14px">
-        <li>莫桑比克"鸽血红"主导拍场，<b>2ct 以上无烧涨幅明显快于小颗</b><a class="src" href="https://thesapphirebank.com/en/learn/ruby-price-per-carat">Sapphire Bank</a><a class="src" href="https://jewelry-appraisal-denver.com/ruby-price-trends-2026-market-overview/">Denver Gem Lab</a></li>
-        <li>帕帕拉恰、各产地无烧蓝宝热度上升；克什米尔 / 缅甸 / 斯里兰卡产地证书持续创纪录<a class="src" href="https://reuvenveksler.com/education/top-trending-gemstones-in-2026/">Reuven Veksler</a></li>
-        <li>国内规模萎缩至 252 亿——<b>稀缺品坚挺、普货持续回落</b>，两极分化<a class="src" href="https://k.sina.cn/article_7857141524_1d452771401903kb3k.html?from=finance">新浪财经</a></li>
+      <ul class="notes">
+        <li><b>红宝石</b>：无烧比加热溢价 <b>150–300%</b>，"鸽血红"顶级证书可再加价 40%<a class="src" href="https://thesapphirebank.com/en/learn/ruby-price-per-carat">Sapphire Bank</a><a class="src" href="https://jewelry-appraisal-denver.com/ruby-price-trends-2026-market-overview/">Denver Gem Lab</a></li>
+        <li><b>蓝宝石</b>：无烧溢价 30–50%；克什米尔"矢车菊蓝"拍卖价可超 $200,000/ct<a class="src" href="https://reuvenveksler.com/education/top-trending-gemstones-in-2026/">Reuven Veksler</a></li>
+        <li><b>祖母绿</b>：「无油」证书较处理过的溢价可达 <b>300%</b>；哥伦比亚顶级料同比 +12–15%<a class="src" href="https://gemsandmore.com.au/emerald-price-trends-2026-market-overview/">Gems and More</a><a class="src" href="https://borro.com/colored-stone-premium-ruby-sapphire-emerald-auction/">Borro</a></li>
+        <li>方向清晰：<b>无烧 / 无油 / 产地证书是唯一还在涨的叙事</b>，普货议价空间持续被压缩</li>
       </ul>
     </div>
   </section>
 
   <section id="s2">
-    <div class="sec-head"><span class="sec-num">02</span><h2>流行趋势 · 2026 秋</h2></div>
+    <div class="sec-head"><span class="sec-num">02</span><h2>流行趋势</h2></div>
     <ul class="notes">
-      <li><b>大 &gt; 小</b>：Chanel、Chloé 等秀场普遍出现粗重颈链，细链叠戴时代结束<a class="src" href="https://www.whowhatwear.com/fashion/jewelry-trends-fall-2026">Who What Wear</a></li>
-      <li><b>Choker 强势回归</b>，90 年代风 + 社媒推动<a class="src" href="https://www.whowhatwear.com/fashion/fall-winter-jewelry-trends-2026">Who What Wear</a></li>
-      <li><b>宝石串珠项链</b>继续爆发，是当下项链叠戴的核心单品<a class="src" href="https://gemandjewel.substack.com/p/5-top-jewelry-trends-for-fall-2026">Gem + Jewel</a></li>
-      <li><b>流苏 / 动态感</b>：珍珠、彩宝、贵金属流苏，强调"会动"的设计<a class="src" href="https://shopping.yahoo.com/style/accessories/articles/5-biggest-jewelry-trends-set-152624571.html">Yahoo Style</a></li>
-      <li><b>海洋 &amp; 自然主题</b>：巴黎高定周上鸟形耳环、海洋生物造型明显增多<a class="src" href="https://www.wmagazine.com/fashion/jewelry-trends-haute-couture-fall-2026-photos">W Magazine</a></li>
-      <li><b>银饰回潮 + 混金属</b>：金价高波动下"银色"成为 2026 年的高级中性色<a class="src" href="https://www.luxurywatcher.com/zh-Hans/article/35500">LuxuryWatcher</a></li>
-      <li><b>彩宝跨色系叠戴</b>是今年的高阶玩法，单色系已过时<a class="src" href="https://www.luxurywatcher.com/zh-Hans/article/35500">LuxuryWatcher</a></li>
+      <li><b>叠戴 + 混金属</b>是本季最大公约数：黄白玫瑰金、银饰不再刻意统一色调，材质对比本身成为设计语言<a class="src" href="https://zh.accio.com/business/%E5%BD%93%E4%BB%8A%E6%B5%81%E8%A1%8C%E9%A6%96%E9%A5%B0%E8%B6%8B%E5%8A%BF">Accio</a><a class="src" href="https://www.whowhatwear.com/fashion/trends/mixed-metals-jewelry-trend-2026">Who What Wear</a></li>
+      <li><b>戒指堆叠走向雕塑感</b>：粗重指环、不对称造型、玩味感强于精致感<a class="src" href="https://artizanjoyeria.com/blogs/trends/mixed-metal-jewelry-trends">Artizan Joyeria</a></li>
+      <li><b>巴黎高定周（2026 秋）</b>：花卉主题近乎无处不在，细腻花丝与宝石花朵造型扎堆；「埃及复兴」风潮抬头<a class="src" href="https://www.wmagazine.com/fashion/jewelry-trends-haute-couture-fall-2026-photos">W Magazine</a></li>
+      <li><b>彩钻 / 彩色调钻石</b>与传统白钻并驾齐驱：香槟、暗粉、灰、金色调钻石渗透率上升<a class="src" href="https://zh.accio.com/business/%E5%BD%93%E4%BB%8A%E6%B5%81%E8%A1%8C%E9%A6%96%E9%A5%B0%E8%B6%8B%E5%8A%BF">Accio</a></li>
+      <li><b>珍珠</b>继续流行，但造型走向有机不规则，常与彩宝、混金属搭配出现<a class="src" href="https://zh.accio.com/business/%E5%BD%93%E4%BB%8A%E6%B5%81%E8%A1%8C%E9%A6%96%E9%A5%B0%E8%B6%8B%E5%8A%BF">Accio</a></li>
+      <li>市场对<b>高纯度银</b>和结构感金属首饰的需求上升，呼应金价高位下"银色变高级中性色"的选品逻辑<a class="src" href="https://zh.accio.com/business/%E5%BD%93%E4%BB%8A%E6%B5%81%E8%A1%8C%E9%A6%96%E9%A5%B0%E8%B6%8B%E5%8A%BF">Accio</a></li>
     </ul>
   </section>
 
@@ -519,24 +642,34 @@
     <div class="block">
       <div class="block-head"><span class="dot"></span><h3>小红书</h3></div>
       <ul class="notes">
-        <li><b>轻克重黄金</b>（足金吊坠、转运珠、DIY 叠戴）是持续爆款方向<a class="src" href="https://www.chowtaifook.com/zh-hk/house-of-ctf/blog/xiaohongshu-trending-lightweight-gold-jewellery">周大福</a></li>
-        <li>银饰"<b>灵性消费</b>"需求爆发；配饰从穿搭"补充"升级为整套 look 的主语<a class="src" href="https://www.luxurywatcher.com/zh-Hans/article/35500">LuxuryWatcher</a></li>
+        <li>珠宝文玩类目「百万免佣计划」延续至 2026-08-31：同一商家前 100 万交易额技术服务费仅 0.6%（原 3–5%），高客单价珠宝商家受益明显<a class="src" href="https://www.itopmarketing.com/info22900">TopMarketing</a></li>
+        <li>内容打法进入「效果化」时代：直接晒证书、报克重，用具体信息取信用户，泛美学软文吃不动了<a class="src" href="https://www.itopmarketing.com/info22900">TopMarketing</a></li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><span class="dot"></span><h3>抖音</h3></div>
+      <ul class="notes">
+        <li>2026 年二季度珠宝垂类账号在全品类带货 TOP3 中占比超 <b>60%</b>，Q3 预估 TOP100 直播间中珠宝占比接近 <b>30%</b><a class="src" href="https://www.cnblogs.com/hdsj/p/20900835">互联网科技品牌测评</a></li>
+        <li>2026 年抖音电商珠宝黄金成交额同比 <b>+41%</b>；头部直播间转向专业人设 IP + 分层运营（平价拉量 / 高端承接）<a class="src" href="https://www.cnblogs.com/hdsj/p/20900835">互联网科技品牌测评</a></li>
       </ul>
     </div>
 
     <div class="block">
       <div class="block-head"><span class="dot"></span><h3>TikTok</h3></div>
       <ul class="notes">
-        <li><b>Charm 挂件项链</b>（maximalist charm）替代简单吊坠，是最大的单一趋势<a class="src" href="https://unique-accessories.com/blog/tiktok-jewellery-trends-2026/">Unique Accessories</a></li>
-        <li>手链叠戴、彩宝"不完美堆叠"同步走高<a class="src" href="https://unique-accessories.com/blog/tiktok-jewellery-trends-2026/">Unique Accessories</a></li>
+        <li><b>彩色宝石 + 不完美叠戴</b>是夏季主导风格，强调「收藏感」而非精致感<a class="src" href="https://artizanjoyeria.com/blogs/trends/tiktok-jewelry-trends">Artizan Joyeria</a></li>
+        <li><b>磁吸无耳洞耳钉</b>爆款，"揭晓无耳洞"是最高转发的耳饰视频格式<a class="src" href="https://unique-accessories.com/blog/tiktok-jewellery-trends-2026/">Unique Accessories</a></li>
+        <li>Charm 挂坠项链、金色果冻手镯、chunky dopamine 项链持续走红度假场景<a class="src" href="https://artizanjoyeria.com/blogs/trends/tiktok-jewelry-trends">Artizan Joyeria</a></li>
       </ul>
     </div>
 
     <div class="block">
       <div class="block-head"><span class="dot"></span><h3>Instagram</h3></div>
       <ul class="notes">
-        <li>金色调仍主导；几何 / 圆形吊坠 + 个性化字母钻石 + 再生金<a class="src" href="https://nvrfashion.com/blogs/news/instagram-viral-jewellery-styles-in-2026">NVR Fashion</a><a class="src" href="https://granddiamonds.com/blog/instagram-worthy-jewelry-everyone-will-copy-in-2026/">Grand Diamonds</a></li>
-        <li>民族元素混搭西式穿搭走红<a class="src" href="https://nvrfashion.com/blogs/news/instagram-viral-jewellery-styles-in-2026">NVR Fashion</a></li>
+        <li><b>仿钻网球系列</b>（莫桑石/CZ/培育钻）日常化，不再只属于红毯场景<a class="src" href="https://artizanjoyeria.com/blogs/trends/instagram-jewelry-trends">Artizan Joyeria</a></li>
+        <li>叠戴仍是本季重点：混金属、混粗细、混风格；Charm 项链热度达到 2000 年代以来最高点<a class="src" href="https://artizanjoyeria.com/blogs/trends/instagram-jewelry-trends">Artizan Joyeria</a></li>
+        <li>「bedazzling」给日常物件（手机壳、水杯）镶钻，Y2K 怀旧持续发酵<a class="src" href="https://artizanjoyeria.com/blogs/trends/instagram-jewelry-trends">Artizan Joyeria</a></li>
       </ul>
     </div>
   </section>
@@ -544,12 +677,13 @@
   <section id="s4">
     <div class="sec-head"><span class="sec-num">04</span><h2>商家动态</h2></div>
     <ul class="notes">
-      <li><b>LVMH</b>：H1 2026 珠宝腕表收入 <b>€52.3 亿</b>，利润 +9% 至 €8.31 亿；是集团增长最快板块，同比 <b>+11%</b><a class="src" href="https://heerazhaveraat.com/tiffany-co-and-bvlgari-power-lvmh-jewellery-growth-in-h1-2026/">Heera Zhaveraat</a><a class="src" href="https://www.jckonline.com/editorial-article/lvmh-q2-2026-rises/">JCK</a></li>
-      <li><b>Tiffany</b>：Blue Book 2026 高定系列《Hidden Garden》反响"极佳"，门店翻新推进中<a class="src" href="https://www.jckonline.com/editorial-article/lvmh-q2-2026-rises/">JCK</a></li>
-      <li><b>Bulgari</b>：发布高级珠宝与腕表全新艺术方向<a class="src" href="https://heerazhaveraat.com/tiffany-co-and-bvlgari-power-lvmh-jewellery-growth-in-h1-2026/">Heera Zhaveraat</a></li>
-      <li><b>Signet</b>：FY2026 销售额 $68 亿，约 2,600 家门店<a class="src" href="https://promise.jewelry/blogs/news/according-to-a-recent-report-by-statista-the-top-five-largest-jewelry-companies-in-the-world-by-rev">Promise Jewelry</a></li>
-      <li><b>Pandora</b>：2025 年收入 DKK 325 亿（约 €44 亿），约 2,800 家概念店<a class="src" href="https://promise.jewelry/blogs/news/according-to-a-recent-report-by-statista-the-top-five-largest-jewelry-companies-in-the-world-by-rev">Promise Jewelry</a></li>
-      <li><b>结构性信号</b>：真奢（Richemont）上行、轻奢 / 大众（Signet）下行，市场正在分层<a class="src" href="https://unitymarketingonline.com/jewelry-market-divides-as-true-luxury-richemont-rises-and-accessible-signet-falls/">Unity Marketing</a></li>
+      <li><b>LVMH</b>：H1 2026 珠宝腕表部门收入 €52.3 亿，同比 +9%，Q2 加速至 +11%，是集团增长最快板块；Tiffany 的 Knot / HardWear 系列分别增长约 75% / 50%<a class="src" href="https://heerazhaveraat.com/tiffany-co-and-bvlgari-power-lvmh-jewellery-growth-in-h1-2026/">Heera Zhaveraat</a><a class="src" href="https://www.jckonline.com/editorial-article/lvmh-q2-2026-rises/">JCK</a></li>
+      <li><b>Richemont</b>：FY27 Q1（截至 2026-06-30）Cartier + Van Cleef & Arpels 珠宝板块销售 +21% 至 €47.3 亿；Van Cleef & Arpels 于 8/7 开出马德里首店；Cartier 推出「Love Unlimited」新系列<a class="src" href="https://aidi.org/richemont-fy26-sales-surge-cartier-van-cleef-arpels/">AIDI</a><a class="src" href="https://nationaljeweler.com/articles/4504-cartier-van-cleef-drive-growth-for-richemont">National Jeweler</a></li>
+      <li><b>Pandora</b>：Q2 2026（8/13 公布）有机增长 3%，上调全年指引至 0–3%（原 -1%~+2%），EBIT 利润率指引上调至 22–23%<a class="src" href="https://wwd.com/accessories-news/jewelry/pandora-q2-results-2026-guidance-raised-early-announcement-1239092531/">WWD</a></li>
+      <li><b>Signet</b>：将于 2026-09-09 公布 FY2027 Q2 财报，暂无提前数据<a class="src" href="https://lasvegassun.com/news/2026/aug/12/signet-jewelers-announces-timing-of-fiscal-2027-se/">Las Vegas Sun</a></li>
+      <li><b>老凤祥</b>：2026Q1 营收 137.42 亿元（-21.6%），净利 5.47 亿元（-10.8%），一季度再关店 185 家（多为加盟）、总门店降至 5,170 家；8/1 ChinaJoy 官宣与《仙剑奇侠传》深度联名<a class="src" href="https://www.fengkouapp.com/news.html?id=1252614407222202368&type=news">风口财经</a><a class="src" href="https://wap.eastmoney.com/a/202604243717580923.html">东方财富</a></li>
+      <li><b>周大福 / 周生生 / 老庙</b>：8/17 零售金价分别为 ¥1,325 / ¥1,333 / ¥1,328 每克，三者价差收窄在 8 元以内</li>
+      <li>潮宏基本周未见新动态，跳过</li>
     </ul>
   </section>
 
@@ -557,66 +691,61 @@
     <div class="sec-head"><span class="sec-num">05</span><h2>独立设计师品牌</h2></div>
 
     <div class="block">
-      <div class="block-head"><span class="dot"></span><h3>被点名「2026 年会爆发」的 6 位新锐</h3><span class="tag">National Jeweler</span></div>
+      <div class="block-head"><span class="dot"></span><h3>今日有动态</h3></div>
       <div class="designers">
         <div class="designer">
-          <div class="d-name">Bijules <span>Jules Kim · 纽约+米兰</span></div>
-          <div class="d-desc">2002 年创立，指甲戒 / 可变形珠宝的开创者，街头感 × 高级珠宝<a class="src" href="https://nationaljeweler.com/articles/14628-6-jewelry-designers-poised-to-have-a-breakout-year-in-2026">National Jeweler</a></div>
+          <div class="d-name">Borland 宝蓝 <span>杭州</span></div>
+          <div class="d-desc">2025 年 12 月完成超 1 亿元 A 轮融资，开云集团（Kering Ventures）领投，顺为资本等参投；9 个系列在售（唐彩、秦色、明德等），传统金工艺 × 当代设计持续被视为高端文化溢价的代表案例<a class="src" href="https://luxe.co/post/440605">华丽志</a><a class="src" href="https://wwd.com/accessories-news/jewelry/borland-chinese-gold-jewerly-kering-1238526606/">WWD</a></div>
         </div>
         <div class="designer">
-          <div class="d-name">By Pariah <span>Sophie Howard · 伦敦</span></div>
-          <div class="d-desc">可持续 + 再生贵金属，极简雕塑感，价格带友好</div>
-        </div>
-        <div class="designer">
-          <div class="d-name">Jade Ruzzo <span>美国</span></div>
-          <div class="d-desc">复古好莱坞气质，长耳线 + 彩色宝石，红毯常客</div>
-        </div>
-        <div class="designer">
-          <div class="d-name">Lionheart <span>Joy Haugaard</span></div>
-          <div class="d-desc">硬核金属感 + 宝石镶嵌，中性风，男女通吃</div>
-        </div>
-        <div class="designer">
-          <div class="d-name">Vanessa Fernández Studio</div>
-          <div class="d-desc">拉美文化叙事，有机形态与手工肌理</div>
+          <div class="d-name">Bijules <span>Jules Kim · 纽约</span></div>
+          <div class="d-desc">入围首届 David Yurman Gem Awards Grant 决赛名单；"Shoot It Hot" 运动珍珠系列已在 2026 The Couture Show 发布；20 余年探索后正式成立个人创作实验室 STUDIO JULES<span class="badge">2026 潜力新锐</span><a class="src" href="https://www.jckonline.com/editorial-article/get-to-know-jules-kim-of-bijules-jewelry/">JCK</a><a class="src" href="https://www.bijules.me/blogs/news/studio-jules-launches-object-collection">Bijules</a></div>
         </div>
         <div class="designer">
           <div class="d-name">Zahn-Z <span>Hiba Husayni</span></div>
-          <div class="d-desc">建筑感强，Art Deco 复兴路线<span class="badge">COUTURE 得奖</span></div>
+          <div class="d-desc">「Big Zaha Art Deco」戒指获 2026 COUTURE Design Awards「4 万美元以下最佳钻石作品」，连续两年获奖；入选 David Yurman 五位导师带徒决赛之一，正尝试将叙利亚文化的镶木螺钿工艺用于新「Zaha」系列<span class="badge">COUTURE 得奖</span><a class="src" href="https://thecoutureshow.com/stories/winner-spotlight-couture-design-awards-2026/">The Couture Show</a><a class="src" href="https://www.jckonline.com/editorial-article/how-i-got-here-hiba-husayni/">JCK</a></div>
+        </div>
+        <div class="designer">
+          <div class="d-name">Kinn Studio <span>Jennie Yoon · 纽约</span></div>
+          <div class="d-desc">2026 年 2 月在西村开出首家永久旗舰店 The House of Kinn；8 月重新设计 Vow 婚戒系列，主打「随婚姻关系演变可翻新」的长期叙事；推出首个珠宝周边——纯银贝壳造型收纳盘<a class="src" href="https://us.fashionnetwork.com/news/Kinn-studio-opens-nyc-flagship,1809520.html">FashionNetwork</a><a class="src" href="https://www.jckonline.com/editorial-article/kinn-studio-revamps-vow/">JCK</a></div>
+        </div>
+        <div class="designer">
+          <div class="d-name">Jiwon Choi <span>首尔</span></div>
+          <div class="d-desc">正为 Suki Waterhouse 2026 新专辑《LOVELAND》巡演制作定制珠宝，此前作品已上身 BTS、Post Malone、Addison Rae 等<a class="src" href="https://jiwonchoi.com/pages/about">Jiwon Choi</a></div>
+        </div>
+        <div class="designer">
+          <div class="d-name">Awe Inspired × Collina Strada <span>洛杉矶</span></div>
+          <div class="d-desc">20 件套联名系列持续在 2026 SS26 秀场及社媒发酵，单价 $225–1,145，超现实盔甲感雕塑珠宝是秀场焦点<a class="src" href="https://hypebae.com/2025/9/collina-strada-awe-inspired-jewelry-collaboration-campaign">Hypebae</a></div>
         </div>
       </div>
     </div>
 
-    <div class="block">
-      <div class="block-head"><span class="dot"></span><h3>COUTURE 2026 设计大奖</h3><span class="tag">12 个类别</span></div>
-      <ul class="notes">
-        <li><b>Pen Mané</b> 一人拿下两项大奖，是今年最大赢家<a class="src" href="https://instoremag.com/couture-2026-design-awards-names-winners-across-12-categories-honors-edelstein-and-mohr/">InStore</a></li>
-        <li><b>Uniform Object</b> 获 Best in Bridal —— 极简建筑感婚戒方向<a class="src" href="https://instoremag.com/couture-2026-design-awards-names-winners-across-12-categories-honors-edelstein-and-mohr/">InStore</a></li>
-        <li><b>Zahn-Z</b> 的「Big Zaha Art Deco」戒指拿下「4 万美元以下最佳钻石作品」——与 breakout 名单交叉验证<a class="src" href="https://gem-spectrum.com/2026/05/31/2026-couture-design-awards-was-a-celebration-of-design-and-community-with-full-winners-list/">Gem Spectrum</a></li>
-        <li>高定组：<b>Ashna Mehta</b> 第一、<b>Saboo Fine Jewels</b> 第二、<b>Austy Lee 李尚锐</b>（香港）第三<a class="src" href="https://gem-spectrum.com/2026/05/31/2026-couture-design-awards-was-a-celebration-of-design-and-community-with-full-winners-list/">Gem Spectrum</a></li>
-      </ul>
-    </div>
-
-    <div class="block">
-      <div class="block-head"><span class="dot"></span><h3>8 月新动态</h3></div>
-      <ul class="notes">
-        <li><b>Awe Inspired × Collina Strada</b>：洛杉矶品牌在 SS26 秀场推出首次珠宝联名，被评为"整场秀真正的主角"<a class="src" href="https://www.whowhatwear.com/indie-jewelry-brands">Who What Wear</a></li>
-        <li><b>designboom 八月 drop</b>：主题「time + structure」，收录 3D 打印雕塑感项链、矿石戒指等建筑派独立设计<a class="src" href="https://www.designboom.com/design/designboom-shop-drop-august-2026-limited-release-watches-architectural-jewelry/">designboom</a></li>
-        <li><b>JADE by Monica &amp; Karishma</b> 秋冬系列《The Hands That Remember》，印度传统工艺（Bandhani、Ajrakh、zardozi）的当代转译<a class="src" href="https://www.harpersbazaar.in/fashion/story/augusts-biggest-fashion-news-designer-collections-and-luxury-launches-1433002-2026-08-04">Bazaar India</a></li>
-        <li><b>Nungu Diamonds</b>（非洲夫妻档）与 <b>Dorian Webb</b>（加州）进入 Zales 的 Designer Edit ——独立设计师被主流零售收编的典型案例<a class="src" href="https://s26.q4cdn.com/755441662/files/doc_news/Zales-Expands-its-Designer-Edit-with-Nungu-Diamonds--Dorian-Webb-2024.pdf">Zales</a></li>
-      </ul>
-    </div>
-
     <div class="callout">
-      <b>盯梢名单已建立 · 32 个品牌</b><br>
-      国内 6（Borland 宝蓝、Jossie Chow、Zhan Jewelry、Anna Hu、Johnny Yu、Longhong Ziwei）· 美国 9 · 欧洲 4 · 日韩 4 · 绿松石银饰匠人 8+。
-      「用户亲自指定」分组目前为空 —— 把你在关注的品牌名发给 Claude，会以最高优先级每天单独追踪。
+      <b>今日无新动态，跳过</b>：Anna Hu 胡茵菲、Johnny Yu、Longhong Ziwei、Jossie Chow、Zhan Jewelry、Lionheart、Vanessa Fernández Studio、By Pariah、AKIND、Pascale Monvoisin、Adriana、NUNCHI、Naomi Seoul、以及绿松石银匠个人名单（Sylvana &amp; Randy 等）。
     </div>
   </section>
+
+  <details class="sources">
+    <summary>Sources 汇总（点击展开）</summary>
+    <div class="src-list">
+      <a href="https://query1.finance.yahoo.com/v8/finance/chart/GC=F">Yahoo Finance GC=F</a> · 黄金现货<br>
+      <a href="https://query1.finance.yahoo.com/v8/finance/chart/PL=F">Yahoo Finance PL=F</a> · 铂金现货<br>
+      <a href="https://query1.finance.yahoo.com/v8/finance/chart/SI=F">Yahoo Finance SI=F</a> · 白银现货<br>
+      <a href="https://query1.finance.yahoo.com/v8/finance/chart/CNY=X">Yahoo Finance CNY=X</a> · 汇率<br>
+      <a href="https://quote.eastmoney.com/globalfuture/AU9999.html?jump_to_web=true">东方财富 AU9999</a> · <a href="https://m.cngold.org/quote/gjs/swhj_zdf.html">金投网 周大福金价</a> · <a href="https://futures.eastmoney.com/qihuo/ag.html">东方财富 沪银期货</a> · <a href="https://www.jrjinjia.com/pinpaijinjia/">每日金价</a> · <a href="http://www.southmoney.com/touzilicai/huangjin/202606/65917210.html">南方财富网 PT950</a><br>
+      <a href="https://rapaport.com/news/diamond-prices-see-best-month-since-before-tariffs/">Rapaport RAPI</a> · <a href="https://www.dracodiamond.com/blogs/news/lab-diamond-price-trend-report-2020-2026">Draco Diamond</a> · <a href="https://www.dracodiamond.com/blogs/news/lab-grown-diamond-statistics-2026">Draco Diamond Statistics</a><br>
+      <a href="https://thesapphirebank.com/en/learn/ruby-price-per-carat">The Sapphire Bank</a> · <a href="https://jewelry-appraisal-denver.com/ruby-price-trends-2026-market-overview/">Denver Gem Lab</a> · <a href="https://reuvenveksler.com/education/top-trending-gemstones-in-2026/">Reuven Veksler</a> · <a href="https://gemsandmore.com.au/emerald-price-trends-2026-market-overview/">Gems and More</a> · <a href="https://borro.com/colored-stone-premium-ruby-sapphire-emerald-auction/">Borro</a><br>
+      <a href="https://zh.accio.com/business/%E5%BD%93%E4%BB%8A%E6%B5%81%E8%A1%8C%E9%A6%96%E9%A5%B0%E8%B6%8B%E5%8A%BF">Accio</a> · <a href="https://www.whowhatwear.com/fashion/trends/mixed-metals-jewelry-trend-2026">Who What Wear</a> · <a href="https://artizanjoyeria.com/blogs/trends/mixed-metal-jewelry-trends">Artizan Joyeria</a> · <a href="https://www.wmagazine.com/fashion/jewelry-trends-haute-couture-fall-2026-photos">W Magazine</a><br>
+      <a href="https://www.itopmarketing.com/info22900">TopMarketing 小红书</a> · <a href="https://www.cnblogs.com/hdsj/p/20900835">抖音珠宝直播观察</a> · <a href="https://artizanjoyeria.com/blogs/trends/tiktok-jewelry-trends">TikTok Trends</a> · <a href="https://unique-accessories.com/blog/tiktok-jewellery-trends-2026/">Unique Accessories</a> · <a href="https://artizanjoyeria.com/blogs/trends/instagram-jewelry-trends">Instagram Trends</a><br>
+      <a href="https://heerazhaveraat.com/tiffany-co-and-bvlgari-power-lvmh-jewellery-growth-in-h1-2026/">Heera Zhaveraat</a> · <a href="https://www.jckonline.com/editorial-article/lvmh-q2-2026-rises/">JCK LVMH</a> · <a href="https://aidi.org/richemont-fy26-sales-surge-cartier-van-cleef-arpels/">AIDI Richemont</a> · <a href="https://nationaljeweler.com/articles/4504-cartier-van-cleef-drive-growth-for-richemont">National Jeweler</a> · <a href="https://wwd.com/accessories-news/jewelry/pandora-q2-results-2026-guidance-raised-early-announcement-1239092531/">WWD Pandora</a> · <a href="https://lasvegassun.com/news/2026/aug/12/signet-jewelers-announces-timing-of-fiscal-2027-se/">Las Vegas Sun Signet</a> · <a href="https://www.fengkouapp.com/news.html?id=1252614407222202368&type=news">风口财经 老凤祥</a> · <a href="https://wap.eastmoney.com/a/202604243717580923.html">东方财富 老凤祥</a><br>
+      <a href="https://luxe.co/post/440605">华丽志 Borland</a> · <a href="https://wwd.com/accessories-news/jewelry/borland-chinese-gold-jewerly-kering-1238526606/">WWD Borland</a> · <a href="https://www.jckonline.com/editorial-article/get-to-know-jules-kim-of-bijules-jewelry/">JCK Bijules</a> · <a href="https://www.bijules.me/blogs/news/studio-jules-launches-object-collection">Bijules</a> · <a href="https://thecoutureshow.com/stories/winner-spotlight-couture-design-awards-2026/">Couture Show</a> · <a href="https://us.fashionnetwork.com/news/Kinn-studio-opens-nyc-flagship,1809520.html">FashionNetwork Kinn</a> · <a href="https://www.jckonline.com/editorial-article/kinn-studio-revamps-vow/">JCK Kinn</a> · <a href="https://jiwonchoi.com/pages/about">Jiwon Choi</a> · <a href="https://hypebae.com/2025/9/collina-strada-awe-inspired-jewelry-collaboration-campaign">Hypebae Awe Inspired</a>
+    </div>
+  </details>
 
   <div class="colophon">
     珠宝日报 · 每日 08:00 自动更新<br>
     数据口径见各条出处链接 · 价格随行就市，请以来源原文为准<br>
-    本期价格数据取自 2026-08-06 至 08-10 的公开报道
+    本期价格数据取自 2026-08-17 至 08-18 的公开报道 / Yahoo Finance 数据
   </div>
 
 </div>
